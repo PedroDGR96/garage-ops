@@ -215,3 +215,9 @@ button, a, [role="button"], input[type="submit"], input[type="checkbox"], label 
 html {
   scroll-behavior: smooth;
 }
+
+@media print {
+  nav, footer, .btn, aside, [role="search"], .skip-link { display: none !important; }
+  body { background: white !important; color: black !important; }
+  .card { border: 1px solid #e2e8f0 !important; box-shadow: none !important; }
+}

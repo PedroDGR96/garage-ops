@@ -76,13 +76,23 @@ RSpec.describe "Daily Reports", type: :request do
 
       Tenancy.with_business(business) do
         create(:order, :paid, business: business, total: 100.0, subtotal: 100.0, tax: 0, delivery_fee: 0,
-                                created_at: zone.local(2026, 7, 15, 10, 0))
+                                  created_at: zone.local(2026, 7, 15, 10, 0))
       end
 
       get daily_report_path(date: "2026-07-15")
 
       expect(response).to have_http_status(:ok)
       expect(response.body).to include("R$ 100,00")
+    end
+
+    it "shows date navigation links" do
+      login(:owner)
+
+      get daily_report_path(date: "2026-08-04")
+
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to include("←")
+      expect(response.body).to include("→")
     end
   end
 end

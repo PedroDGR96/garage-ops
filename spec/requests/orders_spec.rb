@@ -52,6 +52,36 @@ RSpec.describe "Orders", type: :request do
       expect { get "/orders/#{foreign.id}" }.not_to raise_error
       expect(response).to have_http_status(:not_found)
     end
+
+    it "filters orders by status param" do
+      login_as cashier, scope: :user
+      Tenancy.with_business(business) do
+        create(:order, :open, business: business, status: "open")
+        create(:order, :open, business: business, status: "open")
+        o = create(:order, :open, business: business)
+        o.update!(status: "paid", payment_status: "paid")
+      end
+
+      get "/orders?status=open"
+
+      expect(response).to have_http_status(:ok)
+      expect(response.body.scan('class="font-medium text-brand-600').size).to eq(2)
+    end
+
+    it "shows payment status on the order list" do
+      login_as cashier, scope: :user
+      Tenancy.with_business(business) do
+        o = create(:order, :open, business: business)
+        o.update!(status: "paid", payment_status: "paid")
+        create(:order, :open, business: business, payment_status: "partially_paid")
+      end
+
+      get "/orders"
+
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to include("Pago")
+      expect(response.body).to include("Parcial")
+    end
   end
 
   describe "cancellation" do

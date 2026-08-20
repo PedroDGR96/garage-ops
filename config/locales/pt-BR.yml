@@ -329,6 +329,7 @@ pt-BR:
     status: "Status"
     payment_status: "Pagamento"
     ticket: "Comanda"
+    print_ticket: "Imprimir comanda"
     actions: "Ações"
     payments: "Pagamentos"
     events: "Histórico"
@@ -431,6 +432,7 @@ pt-BR:
       search_placeholder: "Buscar por nome ou telefone…"
       empty_title: "Nenhum cliente"
       empty_message: "Cadastre o primeiro cliente para atender mais rápido no caixa."
+      orders: "ordens"
     show:
       back: "Voltar"
       edit: "Editar"

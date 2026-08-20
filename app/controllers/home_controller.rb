@@ -12,6 +12,10 @@ class HomeController < AuthenticatedController
     @total_today = @today_orders.where.not(status: :draft).count
     @kitchen_queue_count = Order.kitchen_queue.count
 
+    last_week = 7.days.ago.beginning_of_day..Date.current.end_of_day
+    @weekly_revenue = Payment.where(status: :succeeded, created_at: last_week).sum(:amount)
+    @weekly_orders = Order.purchases.where(created_at: last_week).count
+
     if current_user.cashier?
       @open_shift = CashRegister.open.find_by(user: current_user)
     end
