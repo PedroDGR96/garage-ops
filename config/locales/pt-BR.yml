@@ -1,6 +1,6 @@
 pt-BR:
   app:
-    name: "FoodTruck Ops"
+    name: "Garage Ops"
 
   activerecord:
     attributes:
