@@ -11,9 +11,9 @@ Tenancy.with_business(business) do
   owner_password = ENV.fetch("OWNER_PASSWORD", "password123")
 
   {
-    "owner@foodtruck.local" => { name: "FoodTruck Owner", role: "owner" },
-    "cashier@foodtruck.local" => { name: "Cashier", role: "cashier" },
-    "kitchen@foodtruck.local" => { name: "Kitchen Staff", role: "kitchen" }
+    "owner@garage.local" => { name: "Oficina Owner", role: "owner" },
+    "cashier@garage.local" => { name: "Caixa", role: "cashier" },
+    "kitchen@garage.local" => { name: "Mecânico", role: "kitchen" }
   }.each do |email, attributes|
     user = User.find_or_initialize_by(email: email)
     user.name = attributes[:name]
