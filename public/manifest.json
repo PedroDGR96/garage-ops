@@ -1,13 +1,13 @@
 {
-  "name": "FoodTruck Ops",
-  "short_name": "FoodTruck",
-  "description": "Sistema de gerenciamento para food trucks",
+  "name": "Garage Ops",
+  "short_name": "GarageOps",
+  "description": "Sistema de gerenciamento para oficinas mecânicas",
   "start_url": "/",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#ffffff",
-  "theme_color": "#f97316",
-  "categories": ["business", "food"],
+  "theme_color": "#475569",
+  "categories": ["business"],
   "icons": [
     {
       "src": "/icon.png",

@@ -7,9 +7,9 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="application-name" content="<%= t("app.name") %>">
     <meta name="mobile-web-app-capable" content="yes">
-    <meta name="theme-color" content="#f97316" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#475569" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#1e293b" media="(prefers-color-scheme: dark)">
-    <meta name="theme-color" content="#f97316" id="theme-color-meta">
+    <meta name="theme-color" content="#475569" id="theme-color-meta">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
@@ -24,7 +24,7 @@
     <script>
       var t = localStorage.getItem("foodtruck-theme") || "orange";
       document.documentElement.setAttribute("data-theme", t);
-      var colors = {orange:"#f97316",indigo:"#6366f1",emerald:"#10b981",rose:"#f43f5e"};
+      var colors = {orange:"#475569",indigo:"#6366f1",emerald:"#10b981",rose:"#f43f5e"};
       var m = document.getElementById("theme-color-meta");
       if (m && colors[t]) m.setAttribute("content", colors[t]);
     </script>
