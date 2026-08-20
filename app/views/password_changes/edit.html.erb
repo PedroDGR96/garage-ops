@@ -1,0 +1,30 @@
+<%= content_for :title, t("password_change.title") %>
+
+<div class="mx-auto max-w-md">
+  <h1 class="text-2xl font-bold"><%= t("password_change.title") %></h1>
+  <p class="mt-2 text-sm text-slate-600 dark:text-slate-400"><%= t("password_change.description") %></p>
+
+  <%= form_with model: current_user, url: password_change_path, method: :patch, class: "mt-6" do |f| %>
+    <% if f.object.errors.any? %>
+      <div class="mb-4 rounded-md bg-red-50 p-4 text-sm text-red-700 dark:bg-red-950 dark:text-red-200">
+        <ul>
+          <% f.object.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div class="mb-4">
+      <%= f.label :password, t("password_change.new_password"), class: "label" %>
+      <%= f.password_field :password, autofocus: true, class: "input", autocomplete: "new-password" %>
+    </div>
+
+    <div class="mb-6">
+      <%= f.label :password_confirmation, t("password_change.confirm_password"), class: "label" %>
+      <%= f.password_field :password_confirmation, class: "input", autocomplete: "new-password" %>
+    </div>
+
+    <%= f.submit t("password_change.submit"), class: "btn btn-primary" %>
+  <% end %>
+</div>

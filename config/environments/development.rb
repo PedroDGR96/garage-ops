@@ -16,6 +16,11 @@ Rails.application.configure do
   # Enable server timing.
   config.server_timing = true
 
+  # Allow localhost and 127.0.0.1 for host authorization
+  config.hosts << "localhost"
+  config.hosts << "127.0.0.1"
+  config.hosts << "0.0.0.0"
+
   # Enable/disable Action Controller caching. By default Action Controller caching is disabled.
   # Run rails dev:cache to toggle Action Controller caching.
   if Rails.root.join("tmp/caching-dev.txt").exist?

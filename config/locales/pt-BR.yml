@@ -154,13 +154,10 @@ pt-BR:
     title: "Bem-vindo, %{name}"
     title_short: "Início"
     signed_in_as: "Você está conectado como %{role} da empresa %{business}."
-    today_gross: "Faturamento de hoje"
-    today_orders: "Pedidos de hoje"
-    active_orders: "Pedidos em andamento"
-    kitchen_queue: "Fila da cozinha"
-    shift_open: "Turno de caixa aberto desde %{since}."
-    shift_closed: "Você não tem um turno de caixa aberto."
-    quick_actions: "Atalhos"
+    manage_staff: "Gerenciar equipe"
+    business_settings: "Configurações da empresa"
+    placeholder: "As telas de caixa e cozinha chegam com o marco de ponto de venda."
+    empty_title: "Bem-vindo, %{role}"
 
   sessions:
     sign_in: "Entrar"
@@ -184,54 +181,6 @@ pt-BR:
       title: "Configurações da empresa"
       submit: "Salvar configurações"
     updated: "Configurações salvas."
-
-  integrations:
-    title: "Integrações"
-    subtitle: "Configure provedores de serviços externos para sua food truck."
-    enabled: "Ativado"
-    disabled: "Desativado"
-    test_connection: "Testar Conexão"
-    save: "Salvar Integrações"
-    updated: "Integrações salvas."
-    providers:
-      payment_gateway: "Pagamentos"
-      messaging: "Mensagens"
-      maps: "Mapas"
-      fiscal: "Fiscal"
-      marketplace: "Marketplace"
-    descriptions:
-      payment_gateway: "Provedor de pagamentos para PIX, cartão e dinheiro."
-      messaging: "Envio de WhatsApp, SMS e e-mail para clientes."
-      maps: "Geocodificação e cálculo de distâncias para entregas."
-      fiscal: "Emissão de NFC-e (PDV) e NF-e (notas fiscais)."
-      marketplace: "Integração com iFood, 99Food e Rappi."
-    fields:
-      payment_gateway:
-        public_key: "Chave pública (Mercado Pago)"
-        access_token: "Token de acesso"
-        webhook_secret: "Secret do webhook"
-        sandbox: "Modo sandbox"
-      messaging:
-        twilio_account_sid: "Twilio Account SID"
-        twilio_auth_token: "Twilio Auth Token"
-        twilio_phone: "Número Twilio"
-        whatsapp_business_token: "WhatsApp Business Token"
-        whatsapp_phone_id: "WhatsApp Phone ID"
-      maps:
-        provider: "Provedor de mapas"
-        api_key: "Chave da API"
-        default_origin: "Endereço base"
-      fiscal:
-        environment: "Ambiente"
-        state: "UF"
-        cnpj: "CNPJ"
-        certificate_path: "Caminho do certificado"
-        certificate_password: "Senha do certificado"
-      marketplace:
-        merchant_id: "ID do estabelecimento"
-        platform: "Plataforma"
-        api_key: "Chave da API"
-        webhook_token: "Token do webhook"
 
   categories:
     index:
@@ -391,20 +340,7 @@ pt-BR:
     gateway_reference: "Referência"
     gateway_reference_hint: "ID da transação (opcional)"
     collect_payment: "Receber pagamento"
-    checkout_title: "Pagamento do pedido #%{id}"
-    amount_to_pay: "Valor a pagar agora"
-    recommended: "(Recomendado: %{amount})"
-    confirm_payment: "Confirmar pagamento"
-    cancel_and_return: "Cancelar pedido e voltar"
-    already_paid_msg: "Este pedido já foi pago. Nenhum pagamento adicional é necessário."
-    payment_history: "Histórico de pagamentos"
-    time: "Horário"
-    payment_recorded: "Pagamento registrado."
-    invalid_step: "Etapa de pagamento inválida."
-    negative_amount: "O valor do pagamento não pode ser negativo."
-    zero_amount: "O valor deve ser maior que zero."
-    exceeds_balance: "O valor informado é maior que o saldo a pagar."
-    cannot_pay: "Este pedido não pode ser pago no estado atual."
+    pay: "Pagar"
     cancel_order: "Cancelar pedido"
     refund: "Reembolsar"
     refund_confirm: "Deseja reembolsar todos os pagamentos deste pedido?"
@@ -416,11 +352,6 @@ pt-BR:
     refunded: "Pedido reembolsado."
     cannot_cancel: "Este pedido não pode ser cancelado no estado atual."
     cannot_refund: "Este pedido não pode ser reembolsado no estado atual."
-    mark_out_for_delivery: "Sair para entrega"
-    mark_delivered: "Marcar entregue"
-    delivery_out_notice: "Pedido saiu para entrega."
-    delivery_delivered_notice: "Pedido entregue."
-    delivery_not_updated: "Não foi possível atualizar o status da entrega."
     statuses:
       draft: "Rascunho"
       open: "Aberto"
@@ -436,7 +367,6 @@ pt-BR:
       partially_paid: "Parcial"
       paid: "Pago"
       refunded: "Reembolsado"
-      succeeded: "Aprovado"
     kitchen_statuses:
       pending: "Aguardando"
       in_progress: "Em preparo"
@@ -490,11 +420,7 @@ pt-BR:
     customer_created: "Cliente %{name} criado e vinculado ao pedido."
     shift_open: "Turno aberto em %{when}"
     shift_closed_warning: "Nenhum turno aberto."
-    shift_required: "Abra um turno de caixa antes de confirmar o pedido."
     open_shift: "Abrir turno"
-    product_not_found: "Produto não encontrado."
-    item_not_found: "Item não encontrado no pedido."
-    customer_not_found: "Cliente não encontrado."
 
   customers:
     index:
@@ -601,9 +527,6 @@ pt-BR:
     sound_on: "Som ligado"
     sound_off: "Som desligado"
     sound_hint: "Ative o som para receber um alerta quando novos pedidos chegarem."
-    customer: "Cliente"
-    address: "Endereço"
-    no_customer: "Sem cliente"
   daily_reports:
     title: "Relatório diário"
     date: "Data"

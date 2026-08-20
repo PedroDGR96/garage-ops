@@ -1,15 +1,11 @@
 FactoryBot.define do
   factory :user do
     association :business
-    sequence(:name) { |number| "User #{number}" }
-    sequence(:email) { |number| "user#{number}@example.test" }
+    sequence(:name) { |n| "User #{n}" }
+    email { "user#{SecureRandom.hex(4)}@example.test" }
     role { "owner" }
     password { "password123" }
     password_confirmation { "password123" }
-
-    to_create do |user|
-      Tenancy.with_business(user.business) { user.save! }
-    end
 
     trait :owner do
       role { "owner" }

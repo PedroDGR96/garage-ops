@@ -1,25 +1,37 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-controller="dark-mode" data-theme="laranja">
+<html lang="pt-BR" data-controller="dark-mode">
   <head>
     <title><%= content_for(:title) || t("app.name") %></title>
-    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
     <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="application-name" content="<%= t("app.name") %>">
     <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#f97316" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#1e293b" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#f97316" id="theme-color-meta">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
     <%= yield :head %>
 
+    <link rel="manifest" href="/manifest.json">
     <link rel="icon" href="/icon.png" type="image/png">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
 
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <script>
+      var t = localStorage.getItem("foodtruck-theme") || "orange";
+      document.documentElement.setAttribute("data-theme", t);
+      var colors = {orange:"#f97316",indigo:"#6366f1",emerald:"#10b981",rose:"#f43f5e"};
+      var m = document.getElementById("theme-color-meta");
+      if (m && colors[t]) m.setAttribute("content", colors[t]);
+    </script>
     <%= javascript_importmap_tags %>
   </head>
 
-  <body class="min-h-screen" data-controller="loading shortcuts">
+  <body class="min-h-screen" data-controller="loading shortcuts more-menu">
     <%= link_to t("common.skip_to_content"), "#main-content", class: "skip-link" %>
 
     <div id="toasts" class="pointer-events-none fixed inset-x-0 top-4 z-50 flex flex-col items-center gap-2 px-4">
@@ -39,10 +51,22 @@
 
     <%= yield :navbar %>
 
-    <main id="main-content" class="px-5 py-6" data-loading-target>
+    <main id="main-content" class="px-5 py-6 pb-24 md:pb-6" data-loading-target>
       <%= yield %>
     </main>
 
+    <%# Scroll to top button %>
+    <button id="scroll-top" data-controller="scroll-top" data-action="click->scroll-top#up"
+            class="fixed bottom-20 right-4 z-30 hidden h-10 w-10 items-center justify-center rounded-full bg-slate-800 text-white shadow-lg transition-opacity dark:bg-slate-200 dark:text-slate-900 md:bottom-8">
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 15l-6-6-6 6"/></svg>
+    </button>
+
     <%= yield :footer_nav %>
+
+    <script>
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("/sw.js");
+      }
+    </script>
   </body>
 </html>

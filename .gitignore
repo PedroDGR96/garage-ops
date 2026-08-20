@@ -37,4 +37,3 @@ coverage/
 
 /app/assets/builds/*
 !/app/assets/builds/.keep
-t12-mock-adapters

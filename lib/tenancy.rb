@@ -1,3 +1,7 @@
+#!/usr/bin/env ruby
+# -*- coding: utf-8 -*-
+require_relative "../config/environment"
+
 module Tenancy
   class TenantNotSetError < StandardError; end
 

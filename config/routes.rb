@@ -3,9 +3,6 @@ Rails.application.routes.draw do
 
   resources :users, only: %i[index new create edit update]
   resource :settings, only: %i[edit update]
-  resource :integrations, only: %i[edit update], controller: "integrations" do
-    post "test/:provider", action: :test_connection, on: :collection
-  end
   resource :daily_report, only: :show
 
   get "menu", to: "menu#show", as: :menu
@@ -25,8 +22,7 @@ Rails.application.routes.draw do
     post :cancel, on: :member
     post :force_cancel, on: :member
     post :refund, on: :member
-    post :out_for_delivery, on: :member
-    post :delivered, on: :member
+    resources :payments, only: %i[new create]
   end
 
   get "checkout/:order_id", to: "order_payment#show", as: "checkout"
@@ -48,27 +44,6 @@ Rails.application.routes.draw do
       resources :product_addons, except: %i[index show]
     end
   end
-
-  # JSON:API v1 — bearer-token auth, JSON only
-  namespace :api do
-    namespace :v1, defaults: { format: :json } do
-      resources :categories, only: %i[index show create update]
-      resources :products, only: %i[index show create update]
-      resources :customers, only: %i[index show create update]
-      resources :orders, only: %i[index show create] do
-        post :cancel, on: :member
-        post :force_cancel, on: :member
-        post :refund, on: :member
-      end
-      resources :cash_registers, only: %i[index show create] do
-        get :active, on: :collection
-        post :close, on: :member
-      end
-    end
-  end
-
-  mount Rswag::Ui::Engine => "/api-docs"
-  mount Rswag::Api::Engine => "/api-docs"
 
   root to: "home#index"
 
