@@ -29,7 +29,7 @@ RSpec.describe "Home dashboard", type: :request do
         expect(response).to have_http_status(:ok)
         expect(response.body).to include("Faturamento de hoje")
         expect(response.body).to include("R$ 30,00")
-        expect(response.body).to include("Pedidos de hoje")
+        expect(response.body).to include("Ordens de hoje")
         logout(:user)
       end
     end
@@ -43,8 +43,8 @@ RSpec.describe "Home dashboard", type: :request do
       login_as owner, scope: :user
       get "/"
 
-      expect(response.body).to match(%r{Pedidos em andamento</dt>\s*<dd class="text-xl font-bold">1</dd>})
-      expect(response.body).to match(%r{Pedidos de hoje</dt>\s*<dd class="text-xl font-bold">2</dd>})
+      expect(response.body).to match(%r{Ordens em serviço</dt>\s*<dd class="text-xl font-bold">1</dd>})
+      expect(response.body).to match(%r{Ordens de hoje</dt>\s*<dd class="text-xl font-bold">2</dd>})
     end
 
     it "shows the kitchen queue to kitchen staff" do
@@ -53,8 +53,8 @@ RSpec.describe "Home dashboard", type: :request do
       login_as kitchen, scope: :user
       get "/"
 
-      expect(response.body).to include("Fila da cozinha")
-      expect(response.body).to match(%r{Fila da cozinha</dt>\s*<dd class="text-xl font-bold">1</dd>})
+      expect(response.body).to include("Fila da oficina")
+      expect(response.body).to match(%r{Fila da oficina</dt>\s*<dd class="text-xl font-bold">1</dd>})
     end
 
     it "prompts a cashier to open a shift when none is open" do

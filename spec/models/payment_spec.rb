@@ -57,7 +57,7 @@ RSpec.describe Payment do
       payment = within_tenant { build(:payment, order: order, amount: 31.0) }
 
       expect(payment).not_to be_valid
-      expect(payment.errors[:amount]).to include("não pode exceder o saldo restante do pedido")
+      expect(payment.errors[:amount]).to include("não pode exceder o saldo restante da ordem de serviço")
     end
 
     it "accepts a payment covering the remaining balance after a partial one" do

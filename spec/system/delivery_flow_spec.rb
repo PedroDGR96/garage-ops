@@ -23,7 +23,7 @@ RSpec.describe "Cashier delivery flow", type: :system do
     visit "/pos"
 
     click_button "Adicionar"
-    expect(page).to have_content("X-Burger adicionado ao pedido")
+    expect(page).to have_content("X-Burger adicionado à ordem de serviço")
 
     select "Entrega", from: "order_order_type"
     fill_in "order[delivery_address][street]", with: "Rua das Flores"
@@ -32,8 +32,8 @@ RSpec.describe "Cashier delivery flow", type: :system do
     fill_in "order[delivery_address][city]", with: "São Paulo"
     fill_in "order[delivery_address][state]", with: "SP"
 
-    click_button "Confirmar pedido"
-    expect(page).to have_content("Pedido confirmado")
+    click_button "Confirmar ordem de serviço"
+    expect(page).to have_content("Ordem confirmada")
 
     fill_in "payment_amount", with: "28.00"
     click_button "Pagar"

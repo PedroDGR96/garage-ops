@@ -68,7 +68,7 @@ RSpec.describe "Daily Reports", type: :request do
       get daily_report_path(date: "2026-08-04")
 
       expect(response).to have_http_status(:ok)
-      expect(response.body).to include("Nenhum pedido registrado neste dia.")
+      expect(response.body).to include("Nenhuma ordem de serviço registrada neste dia.")
     end
 
     it "accepts a date parameter to view a specific day" do

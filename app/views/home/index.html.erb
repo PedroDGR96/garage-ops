@@ -23,16 +23,16 @@
     <dd class="text-xl font-bold">R$ <%= ("%.2f" % @today_revenue).tr(".", ",") %></dd>
   </div>
   <div class="bg-white rounded-lg shadow p-4">
-    <dt class="text-sm text-slate-500">Pedidos de hoje</dt>
+    <dt class="text-sm text-slate-500">Ordens de hoje</dt>
     <dd class="text-xl font-bold"><%= @total_today %></dd>
   </div>
   <div class="bg-white rounded-lg shadow p-4">
-    <dt class="text-sm text-slate-500">Pedidos em andamento</dt>
+    <dt class="text-sm text-slate-500">Ordens em serviço</dt>
     <dd class="text-xl font-bold"><%= @active_count %></dd>
   </div>
   <% if current_user.kitchen? || current_user.owner? %>
     <div class="bg-white rounded-lg shadow p-4">
-      <dt class="text-sm text-slate-500">Fila da cozinha</dt>
+      <dt class="text-sm text-slate-500">Fila da oficina</dt>
       <dd class="text-xl font-bold"><%= @kitchen_queue_count %></dd>
     </div>
   <% end %>

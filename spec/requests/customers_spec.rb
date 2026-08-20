@@ -62,7 +62,7 @@ RSpec.describe "Customers", type: :request do
       expect(response.body).to include("Maria Silva")
       expect(response.body).to include("Histórico de compras")
       expect(response.body).to include("R$ 30,00")
-      expect(response.body).to include("Pedido")
+      expect(response.body).to include("Ordem")
     end
   end
 
