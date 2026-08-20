@@ -12,6 +12,7 @@ x-rails: &rails
     RAILS_MAX_THREADS: 5
     FILE_WATCHER_POLLING: "true"
     LISTEN_POLLING: "true"
+    LANG: en_US.UTF-8
   depends_on:
     db:
       condition: service_healthy
@@ -50,7 +51,7 @@ services:
     <<: *rails
     profiles: ["dev"]
     ports:
-      - "3000:3000"
+      - "4000:3000"
     command: bin/rails server -b 0.0.0.0
 
   worker:
@@ -72,6 +73,7 @@ services:
       RAILS_ENV: test
       FILE_WATCHER_POLLING: "true"
       LISTEN_POLLING: "true"
+      LANG: en_US.UTF-8
     command: bundle exec rspec
 
   production:
@@ -84,7 +86,7 @@ services:
       REDIS_URL: ${REDIS_URL}
       RAILS_MASTER_KEY: ${RAILS_MASTER_KEY}
     ports:
-      - "3000:3000"
+      - "4000:3000"
 
 volumes:
   postgres-data:
