@@ -7,8 +7,16 @@ FactoryBot.define do
     password { "password123" }
     password_confirmation { "password123" }
 
+    to_create do |user|
+      Tenancy.with_business(user.business) { user.save! }
+    end
+
     trait :owner do
       role { "owner" }
+    end
+
+    trait :admin do
+      role { "admin" }
     end
 
     trait :cashier do

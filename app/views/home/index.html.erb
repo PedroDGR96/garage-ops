@@ -4,13 +4,43 @@
   <%= t("home.signed_in_as", role: t("roles.#{current_user.role}"), business: Current.business.name) %>
 </p>
 
+<% if current_user.cashier? %>
+  <% if @open_shift %>
+    <div class="mt-6 p-4 bg-green-50 border border-green-200 rounded-lg">
+      <p class="text-green-800 font-semibold">Turno de caixa aberto desde <%= @open_shift.created_at.strftime("%H:%M") %></p>
+    </div>
+  <% else %>
+    <div class="mt-6 p-4 bg-amber-50 border border-amber-200 rounded-lg">
+      <p class="text-amber-800 font-semibold">Você não tem um turno de caixa aberto</p>
+      <%= link_to "Abrir turno", new_cash_register_path, class: "mt-2 inline-block btn btn-primary" %>
+    </div>
+  <% end %>
+<% end %>
+
+<div class="mt-8 grid grid-cols-2 md:grid-cols-4 gap-4">
+  <div class="bg-white rounded-lg shadow p-4">
+    <dt class="text-sm text-slate-500">Faturamento de hoje</dt>
+    <dd class="text-xl font-bold">R$ <%= ("%.2f" % @today_revenue).tr(".", ",") %></dd>
+  </div>
+  <div class="bg-white rounded-lg shadow p-4">
+    <dt class="text-sm text-slate-500">Pedidos de hoje</dt>
+    <dd class="text-xl font-bold"><%= @total_today %></dd>
+  </div>
+  <div class="bg-white rounded-lg shadow p-4">
+    <dt class="text-sm text-slate-500">Pedidos em andamento</dt>
+    <dd class="text-xl font-bold"><%= @active_count %></dd>
+  </div>
+  <% if current_user.kitchen? || current_user.owner? %>
+    <div class="bg-white rounded-lg shadow p-4">
+      <dt class="text-sm text-slate-500">Fila da cozinha</dt>
+      <dd class="text-xl font-bold"><%= @kitchen_queue_count %></dd>
+    </div>
+  <% end %>
+</div>
+
 <nav class="mt-8 flex gap-4">
   <% if current_user.owner? %>
     <%= link_to t("home.manage_staff"), users_path, class: "btn btn-primary" %>
     <%= link_to t("home.business_settings"), edit_settings_path, class: "btn btn-secondary" %>
-  <% else %>
-    <div class="mt-8 w-full">
-      <%= render "layouts/empty_state", title: t("home.empty_title", role: t("roles.#{current_user.role}")), message: t("home.placeholder") %>
-    </div>
   <% end %>
 </nav>

@@ -45,6 +45,10 @@ Rails.application.routes.draw do
     end
   end
 
+  resource :integrations, only: %i[edit update] do
+    post "test/:provider", action: :test_connection, on: :collection
+  end
+
   root to: "home#index"
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.

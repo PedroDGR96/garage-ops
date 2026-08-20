@@ -13,6 +13,7 @@ class Business < ApplicationRecord
 
   has_many :delivery_addresses, dependent: :restrict_with_exception
   has_many :deliveries, dependent: :restrict_with_exception
+  has_many :integration_settings, dependent: :restrict_with_exception
 
   validates :name, :currency, :timezone, presence: true
   validates :delivery_fee, numericality: { greater_than_or_equal_to: 0 }, allow_nil: true
