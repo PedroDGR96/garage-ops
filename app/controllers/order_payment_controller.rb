@@ -33,7 +33,7 @@ class OrderPaymentController < AuthenticatedController
     end
 
     # Validate step: only allow current step or next step
-    valid_steps = [current_step, current_step + 1]
+    valid_steps = [ current_step, current_step + 1 ]
     unless valid_steps.include?(@step)
       redirect_to checkout_path(@order), alert: "Invalid payment step"
       return

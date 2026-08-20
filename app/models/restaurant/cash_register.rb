@@ -14,8 +14,8 @@ class Restaurant::CashRegister < ApplicationRecord
 
   # Status mapping for reconciliation
   enum status: {
-    completed: 'completed',
-    refunded: 'refunded'
+    completed: "completed",
+    refunded: "refunded"
   } unless defined?(enum)
 
   def self.restore(restore_data)
@@ -26,9 +26,9 @@ class Restaurant::CashRegister < ApplicationRecord
       transaction_code: restore_data[:transaction_code],
       business_id: restore_data[:business_id] || Current.business_id,
       amount: restore_data[:amount],
-      currency: restore_data[:currency] || 'USD',
-      status: restore_data[:status] || 'completed',
-      payment_method: restore_data[:payment_method] || 'cash'
+      currency: restore_data[:currency] || "USD",
+      status: restore_data[:status] || "completed",
+      payment_method: restore_data[:payment_method] || "cash"
     )
   end
 end

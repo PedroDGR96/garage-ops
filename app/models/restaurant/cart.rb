@@ -3,7 +3,7 @@
 class Restaurant::Cart < ApplicationRecord
   belongs_to :business, optional: true
   has_many :order_items, dependent: :destroy
-  has_one :checkout_order, dependent: :destroy, class_name: 'Restaurant::CheckoutOrder'
+  has_one :checkout_order, dependent: :destroy, class_name: "Restaurant::CheckoutOrder"
 
   # RLS Policy - Tenant isolation via business_id GUC (NOT AR scoped)
   create_police_on_save(
@@ -24,7 +24,7 @@ class Restaurant::Cart < ApplicationRecord
       order_code: restore_data[:order_code],
       business_id: restore_data[:business_id] || Current.business_id,
       amount: restore_data[:amount],
-      currency: restore_data[:currency] || 'USD',
+      currency: restore_data[:currency] || "USD",
       metadata: restore_data[:metadata]
     )
   end

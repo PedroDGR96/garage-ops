@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 class Restaurant::Payment < ApplicationRecord
-  belongs_to :order, class_name: 'Restaurant::Order', optional: true
+  belongs_to :order, class_name: "Restaurant::Order", optional: true
   belongs_to :business, optional: true
 
   # RLS Policy - Tenant isolation via business_id GUC (NOT AR scoped)
@@ -15,9 +15,9 @@ class Restaurant::Payment < ApplicationRecord
 
   # Status mapping for reconciliation
   enum status: {
-    completed: 'completed',
-    failed: 'failed',
-    refunded: 'refunded'
+    completed: "completed",
+    failed: "failed",
+    refunded: "refunded"
   } unless defined?(enum)
 
   def self.restore(restore_data)
@@ -28,8 +28,8 @@ class Restaurant::Payment < ApplicationRecord
       order_id: restore_data[:order_id],
       business_id: restore_data[:business_id] || Current.business_id,
       amount: restore_data[:amount],
-      currency: restore_data[:currency] || 'USD',
-      status: restore_data[:status] || 'completed',
+      currency: restore_data[:currency] || "USD",
+      status: restore_data[:status] || "completed",
       transaction_code: restore_data[:transaction_code]
     )
   end

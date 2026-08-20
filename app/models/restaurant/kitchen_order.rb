@@ -1,10 +1,10 @@
 # frozen_string_literal: true
 
-require 'active_record'
-require_relative '../../config/database'
+require "active_record"
+require_relative "../../config/database"
 
 class Restaurant::KitchenOrder < ApplicationRecord
-  belongs_to :order, class_name: 'Restaurant::Order', optional: true
+  belongs_to :order, class_name: "Restaurant::Order", optional: true
   belongs_to :business, optional: true
 
   # RLS Policy - Tenant isolation via business_id GUC (NOT AR scoped)
@@ -26,7 +26,7 @@ class Restaurant::KitchenOrder < ApplicationRecord
       order_id: restore_data[:order_id],
       business_id: restore_data[:business_id] || Current.business_id,
       order_code: restore_data[:order_code],
-      status: restore_data[:status] || 'pending',
+      status: restore_data[:status] || "pending",
       metadata: restore_data[:metadata]
     )
   end
