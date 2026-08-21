@@ -4,7 +4,7 @@ class OrdersController < AuthenticatedController
   def index
     authorize Order
     @orders = Current.business.orders.recent
-    @orders = @orders.where(status: params[:status]) if params[:status].present?
+    @orders = @orders.where(status: params[:status]) if valid_status?(params[:status])
     @orders = @orders.limit(50)
   end
 
@@ -41,5 +41,9 @@ class OrdersController < AuthenticatedController
 
   def set_order
     @order = Current.business.orders.find(params[:id])
+  end
+
+  def valid_status?(status)
+    status.present? && Order.statuses.include?(status.to_s)
   end
 end
