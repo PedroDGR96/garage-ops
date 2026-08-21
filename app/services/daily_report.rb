@@ -35,11 +35,12 @@ class DailyReport
   end
 
   def refund_total(window)
-    business.orders.where(status: :refunded, created_at: window).sum(:total).to_d
+    business.orders.where(status: :refunded, created_at: window).sum(:total)&.to_d || 0
   end
 
   def by_method(orders)
-    Payment.where(order_id: orders.select(:id), status: :succeeded)
+    Payment.includes(:order).where(order_id: orders.select(:id), status: :succeeded)
+           .distinct(:order_id)
            .group(:method)
            .sum(:amount)
            .transform_values(&:to_d)
@@ -48,14 +49,15 @@ class DailyReport
   def by_product(orders)
     OrderItem.where(order_id: orders.select(:id))
              .group(:product_name)
+             .order(Arel.sql("SUM(line_total) DESC"))
              .pluck(:product_name, Arel.sql("SUM(quantity)"), Arel.sql("SUM(line_total)"))
-             .map { |name, qty, total| Row.new(product_name: name, quantity: qty, total: total.to_d) }
-             .sort_by { |row| -row.total }
+             .map { |name, qty, total| Row.new(product_name: name, quantity: qty.to_d, total: total.to_d) }
   end
 
   def shifts(window)
     business.cash_registers
             .where("opened_at < ? AND (closed_at IS NULL OR closed_at > ?)", window.last, window.first)
             .order(opened_at: :asc)
+            .to_a
   end
 end
