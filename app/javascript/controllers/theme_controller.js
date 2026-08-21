@@ -1,13 +1,13 @@
 import { Controller } from "@hotwired/stimulus"
 
-const THEMES = ["amber", "slate", "indigo", "emerald", "rose"]
+const THEMES = ["slate", "amber", "indigo", "emerald", "rose"]
 const STORAGE_KEY = "oficina-theme"
 
 export default class extends Controller {
   static targets = ["option"]
 
   connect() {
-    this.apply(localStorage.getItem(STORAGE_KEY) || "amber")
+    this.apply(localStorage.getItem(STORAGE_KEY) || "slate")
   }
 
   select(event) {
@@ -18,7 +18,8 @@ export default class extends Controller {
   }
 
   apply(theme) {
-    if (!THEMES.includes(theme)) theme = "amber"
+    if (!THEMES.includes(theme)) theme = "slate"
+    localStorage.setItem(STORAGE_KEY, theme)
     document.documentElement.setAttribute("data-theme", theme)
 
     this.optionTargets.forEach(option => {

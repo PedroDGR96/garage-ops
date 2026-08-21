@@ -22,7 +22,8 @@
 
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <script>
-      var t = localStorage.getItem("oficina-theme") || "amber";
+      var t = localStorage.getItem("oficina-theme") || localStorage.getItem("foodtruck-theme") || "slate";
+      if (t === "orange") t = "slate";
       document.documentElement.setAttribute("data-theme", t);
     </script>
     <%= javascript_importmap_tags %>
