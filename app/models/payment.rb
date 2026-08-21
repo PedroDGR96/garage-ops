@@ -19,8 +19,8 @@ class Payment < ApplicationRecord
   def cannot_exceed_order_balance
     return if order.nil? || order.total.nil? || order.total.zero?
 
-    paid_so_far = order.payments.successful.where.not(id: id).sum(:amount)
-    if amount.present? && (paid_so_far + amount) > order.total
+    paid_so_far = order.paid_amount.to_i + amount.to_i
+    if (paid_so_far) > order.total
       errors.add(:amount, :exceeds_order_total)
     end
   end
