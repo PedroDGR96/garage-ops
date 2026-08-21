@@ -26,7 +26,7 @@ class Customer < ApplicationRecord
     return none if term.blank?
 
     pattern = "%#{term.to_s.strip}%"
-    where("name ILIKE :q OR phone ILIKE :q", q: pattern)
+    where("name ILIKE :q OR phone ILIKE :q", q: pattern, name_index: true, phone_index: true)
   end
 
   private
