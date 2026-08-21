@@ -30,7 +30,7 @@ class CashRegisterService
       created_by: actor
     )
     movement.save!
-    register.flag_reconciliation! if register.closed?
+    register.flag_reconciliation! if register.closed? && movement.cash_register_id == register.id
     AuditLog.record!(
       action: "cash_movement",
       resource: "cash_movement",
