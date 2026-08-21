@@ -1,6 +1,6 @@
 pt-BR:
   app:
-    name: "Garage Ops"
+    name: "Oficina"
 
   activerecord:
     attributes:

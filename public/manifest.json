@@ -1,13 +1,15 @@
 {
-  "name": "Garage Ops",
-  "short_name": "GarageOps",
+  "name": "Oficina",
+  "short_name": "Oficina",
   "description": "Sistema de gerenciamento para oficinas mecânicas",
   "start_url": "/",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#ffffff",
-  "theme_color": "#475569",
-  "categories": ["business"],
+  "theme_color": "#334155",
+  "categories": [
+    "business"
+  ],
   "icons": [
     {
       "src": "/icon.png",

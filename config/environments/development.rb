@@ -20,6 +20,8 @@ Rails.application.configure do
   config.hosts << "localhost"
   config.hosts << "127.0.0.1"
   config.hosts << "0.0.0.0"
+  # Cloudflare quick tunnel (URL rotates on tunnel restart; update when it changes)
+  config.hosts << "fit-percentage-essentials-cayman.trycloudflare.com"
 
   # Enable/disable Action Controller caching. By default Action Controller caching is disabled.
   # Run rails dev:cache to toggle Action Controller caching.
