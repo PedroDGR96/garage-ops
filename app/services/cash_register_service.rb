@@ -40,7 +40,8 @@ class CashRegisterService
         cash_register_id: register.id,
         movement_type: movement.movement_type,
         category: movement.category,
-        amount: movement.amount.to_s
+        amount: movement.amount.to_s,
+        reconciliation_status: (register.closed? && movement.cash_register_id == register.id ? "flagged" : "not_flagged")
       }
     )
     movement
