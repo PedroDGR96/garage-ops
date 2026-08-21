@@ -18,8 +18,8 @@ module Tenancy
     result = nil
     rethrow = false
     caught = nil
-    Current.set(business: business) do
-      ActiveRecord::Base.transaction(requires_new: true) do
+    ActiveRecord::Base.transaction(requires_new: true) do
+      Current.set(business: business) do
         previous = current_business_id
         begin
           set_local!(business_id)
