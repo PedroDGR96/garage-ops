@@ -2,6 +2,7 @@ Rails.application.routes.draw do
   devise_for :users, controllers: { sessions: "users/sessions" }
 
   resources :users, only: %i[index new create edit update]
+  resource :password_change, only: %i[edit update], controller: "password_changes"
   resource :settings, only: %i[edit update]
   resource :daily_report, only: :show
 
@@ -50,6 +51,26 @@ Rails.application.routes.draw do
   end
 
   root to: "home#index"
+
+  # JSON:API v1 — bearer-token auth, JSON only
+  namespace :api do
+    namespace :v1, defaults: { format: :json } do
+      resources :categories, only: %i[index show create update]
+      resources :products, only: %i[index show create update]
+      resources :customers, only: %i[index show create update]
+      resources :orders, only: %i[index show create] do
+        post :cancel, on: :member
+        post :force_cancel, on: :member
+        post :refund, on: :member
+      end
+      resources :cash_registers, only: %i[index show create] do
+        get :active, on: :collection
+        post :close, on: :member
+      end
+    end
+  end
+
+  # Swagger UI mounts (Rswag) pending — garage does not carry the rswag gem yet.
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
   # Can be used by load balancers and uptime monitors to verify that the app is live.

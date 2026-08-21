@@ -25,6 +25,7 @@ group :development, :test do
   gem "bundler-audit", require: false
   gem "rubocop-rails-omakase", require: false
   gem "rspec-rails", "~> 7.1"
+  gem "rswag"
   gem "factory_bot_rails"
   gem "faker"
   gem "capybara"
