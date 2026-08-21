@@ -21,13 +21,6 @@
     <link rel="apple-touch-icon" href="/icon.png">
 
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
-    <script>
-      var t = localStorage.getItem("foodtruck-theme") || "orange";
-      document.documentElement.setAttribute("data-theme", t);
-      var colors = {orange:"#475569",indigo:"#6366f1",emerald:"#10b981",rose:"#f43f5e"};
-      var m = document.getElementById("theme-color-meta");
-      if (m && colors[t]) m.setAttribute("content", colors[t]);
-    </script>
     <%= javascript_importmap_tags %>
   </head>
 
@@ -57,7 +50,7 @@
 
     <%# Scroll to top button %>
     <button id="scroll-top" data-controller="scroll-top" data-action="click->scroll-top#up"
-            class="fixed bottom-20 right-4 z-30 hidden h-10 w-10 items-center justify-center rounded-full bg-slate-800 text-white shadow-lg transition-opacity dark:bg-slate-200 dark:text-slate-900 md:bottom-8">
+            class="fixed bottom-20 right-4 z-30 hidden h-10 w-10 items-center justify-center rounded-full bg-brand-600 text-white shadow-lg transition-opacity hover:bg-brand-700 md:bottom-8">
       <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 15l-6-6-6 6"/></svg>
     </button>
 

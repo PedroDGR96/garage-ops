@@ -23,7 +23,7 @@
   <ul class="mt-3 divide-y divide-slate-100 text-sm dark:divide-slate-800">
     <% order.order_items.each do |item| %>
       <li class="py-2">
-        <p class="font-medium"><span class="text-slate-400">×<%= item.quantity %></span> <%= item.product_name %></p>
+        <p class="font-medium"><span class="text-slate-500 dark:text-slate-400">×<%= item.quantity %></span> <%= item.product_name %></p>
         <% if item.variant_name.present? %>
           <p class="text-xs text-slate-500 dark:text-slate-400"><%= item.variant_name %></p>
         <% end %>

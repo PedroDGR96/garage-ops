@@ -10,14 +10,6 @@
     <div class="flex items-center gap-2">
       <span class="hidden text-sm text-slate-500 sm:inline dark:text-slate-400"><%= Current.business.name %></span>
 
-      <%# Theme picker %>
-      <div class="flex items-center gap-1.5" data-controller="theme">
-        <button type="button" data-theme="orange" data-action="theme#select" data-theme-target="dot" class="theme-dot active" style="background-color: #f97316" aria-label="Orange theme"></button>
-        <button type="button" data-theme="indigo" data-action="theme#select" data-theme-target="dot" class="theme-dot" style="background-color: #6366f1" aria-label="Indigo theme"></button>
-        <button type="button" data-theme="emerald" data-action="theme#select" data-theme-target="dot" class="theme-dot" style="background-color: #10b981" aria-label="Emerald theme"></button>
-        <button type="button" data-theme="rose" data-action="theme#select" data-theme-target="dot" class="theme-dot" style="background-color: #f43f5e" aria-label="Rose theme"></button>
-      </div>
-
       <button type="button"
               data-action="dark-mode#toggle"
               class="btn btn-ghost"

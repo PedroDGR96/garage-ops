@@ -1,4 +1,4 @@
-business = Business.find_by!(name: "FoodTruck Ops")
+business = Business.find_by!(name: "Oficina")
 Tenancy.with_business(business) do
   business.update!(delivery_fee: 8.00) unless business.delivery_fee.present?
 
@@ -24,7 +24,7 @@ Tenancy.with_business(business) do
     s.enabled = true
   end
 
-  cashier = User.find_by!(email: "cashier@foodtruck.local")
+  cashier = User.find_by!(email: "cashier@garage.local")
   CashRegister.find_or_create_by!(business: business, user: cashier, status: :open) do |r|
     r.opening_amount = 100.00
   end
@@ -33,7 +33,7 @@ Tenancy.with_business(business) do
   # orders, home dashboard — has content. Tagged via the partial payment's
   # gateway_reference so re-running the script does not pile up more.
   unless business.payments.exists?(gateway_reference: "demo_partial")
-    kitchen_user = User.find_by!(email: "kitchen@foodtruck.local")
+    kitchen_user = User.find_by!(email: "kitchen@garage.local")
     maria = Customer.find_or_create_by!(business: business, phone: "11912345678") do |c|
       c.name = "Maria Silva"
     end
@@ -85,7 +85,7 @@ Tenancy.with_business(business) do
   # Seed one delivery order (once) so the kitchen delivery rail and the order
   # ticket show the address. Tagged via gateway_reference for idempotency.
   unless business.payments.exists?(gateway_reference: "demo_delivery")
-    kitchen_user = User.find_by!(email: "kitchen@foodtruck.local")
+    kitchen_user = User.find_by!(email: "kitchen@garage.local")
     maria = Customer.find_or_create_by!(business: business, phone: "11912345678") do |c|
       c.name = "Maria Silva"
     end

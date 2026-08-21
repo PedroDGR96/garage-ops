@@ -27,7 +27,7 @@
       </thead>
       <tbody>
         <% @orders.each do |order| %>
-          <tr class="border-b border-slate-100 last:border-0 hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-800/50">
+          <tr class="border-b border-slate-200 dark:border-slate-800 last:border-0 hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-800/50">
             <td class="px-4 py-3"><%= link_to "##{order.id}", order_path(order), class: "font-medium text-brand-600 hover:underline dark:text-brand-400" %></td>
             <td class="px-4 py-3"><%= t("orders.order_types.#{order.order_type}") %></td>
             <td class="px-4 py-3">

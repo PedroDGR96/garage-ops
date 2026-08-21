@@ -7,7 +7,7 @@ RSpec.configure do |config|
     "v1/swagger.json" => {
       openapi: "3.0.1",
       info: {
-        title: "FoodTruck Ops API v1",
+        title: "Oficina API v1",
         version: "v1"
       },
       paths: {},
