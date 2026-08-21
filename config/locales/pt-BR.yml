@@ -136,6 +136,7 @@ pt-BR:
 
   layouts:
     sign_out: "Sair"
+    theme: "Tema"
     toggle_dark: "Alternar tema"
     primary_nav: "Navegação principal"
     nav:

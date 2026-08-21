@@ -10,6 +10,25 @@
     <div class="flex items-center gap-2">
       <span class="hidden text-sm text-slate-500 sm:inline dark:text-slate-400"><%= Current.business.name %></span>
 
+      <%# Theme submenu %>
+      <details class="relative" data-controller="theme">
+        <summary class="btn btn-ghost cursor-pointer list-none [&::-webkit-details-marker]:hidden" aria-label="<%= t("layouts.theme") %>">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 3a9 9 0 1 0 0 18c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1a1.5 1.5 0 0 1 1.11-2.5H16a5 5 0 0 0 5-5c0-4.42-4.03-8-9-8Z"/>
+            <circle cx="7.5" cy="10.5" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16.5" cy="10.5" r="1"/>
+          </svg>
+        </summary>
+        <div class="absolute right-0 z-50 mt-2 w-44 rounded-lg border border-slate-200 bg-white p-1 shadow-lg dark:border-slate-800 dark:bg-slate-900">
+          <% { "amber" => "Âmbar", "slate" => "Ardósia", "indigo" => "Índigo", "emerald" => "Esmeralda", "rose" => "Rosa" }.each do |key, label| %>
+            <button type="button" data-theme="<%= key %>" data-theme-target="option" data-action="theme#select"
+                    class="flex w-full items-center justify-between rounded-md px-3 py-2 text-sm text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800">
+              <%= label %>
+              <span data-theme-check class="hidden text-brand-600 dark:text-brand-400">✓</span>
+            </button>
+          <% end %>
+        </div>
+      </details>
+
       <button type="button"
               data-action="dark-mode#toggle"
               class="btn btn-ghost"

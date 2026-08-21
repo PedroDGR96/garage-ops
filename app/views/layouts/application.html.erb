@@ -21,6 +21,10 @@
     <link rel="apple-touch-icon" href="/icon.png">
 
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <script>
+      var t = localStorage.getItem("oficina-theme") || "amber";
+      document.documentElement.setAttribute("data-theme", t);
+    </script>
     <%= javascript_importmap_tags %>
   </head>
 
