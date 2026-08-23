@@ -6,13 +6,13 @@ is built on first `run`; subsequent runs hit the cache and are fast.
 ## Run the test suite
 ```bash
 docker compose --profile test run --rm \
-  -e DATABASE_URL=postgresql://app:app@db:5432/foodtruck_ops_test \
+  -e DATABASE_URL=postgresql://app:app@db:5432/foodtruck_ops_test?sslmode=require \
   -e RAILS_ENV=test \
   test bundle exec rspec
 ```
 - The DB lives in the `db` service (`postgres:17`); it's healthy within `~3s` after `up`.
 - The app role needs `CONNECT` on the test DB (granted by `bin/ci`); if a fresh DB is used, run
-  `docker compose run --rm --no-deps -e DATABASE_URL=postgresql://app_owner:app_owner@db:5432/foodtruck_ops_test test bin/db-prepare`
+  `docker compose run --rm --no-deps -e DATABASE_URL=postgresql://app_owner:app_owner@db:5432/foodtruck_ops_test?sslmode=require test bin/db-prepare`
   then `psql "$DATABASE_URL" -c "GRANT CONNECT ON DATABASE foodtruck_ops_test TO app;"`.
 
 ## Run the full CI gate (lint + security + tests + coverage)

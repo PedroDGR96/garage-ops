@@ -43,12 +43,13 @@ Only `redirect_back fallback_location: <internal path>` is allowed. Raw
 ## Tenancy & database
 
 Tenant isolation is enforced by PostgreSQL RLS keyed on `app.business_id`
-(see AGENTS.md).
+(see AGENTS.md). Database traffic requires TLS (`sslmode=require`; server
+cert generated per container). Postgres and Redis publish on loopback only.
 
 ## Known backlog (parity with foodtruck-ops)
 
-- Database transport TLS: db currently runs without `ssl=on`; URLs lack
-  `sslmode=require`. Port foodtruck's CIS-style TLS control.
-- Loopback-only port publishing for db/redis.
 - Digest-pin base images and add a container scanner step.
 - SBOM emission per release.
+- Role-posture hardening port (timeouts/connlimit, PUBLIC schema revoke,
+  audit-log privilege revocation) — needs reviewed SQL migration surgery,
+  not an overnight change.
