@@ -30,6 +30,27 @@ module App
     config.autoload_lib(ignore: %w[assets tasks generators])
     config.active_job.queue_adapter = :sidekiq
     config.active_record.schema_format = :sql
+    # Tier 1 core (see docs/CORE_CONTRACT.md): each directory is its own
+    # Zeitwerk root so constants keep their top-level names (Current,
+    # BusinessScoped, ...). app/core itself must never become a root.
+    core_root = Rails.root.join("app/core")
+    config.eager_load_paths += [ core_root.join("models"), core_root.join("models/concerns"),
+                                 core_root.join("lib"), core_root.join("jobs") ]
+
+    # Verticals (Tier 2): each subtree root keeps constants top-level
+    # (Product, OrdersController, ...) while files group per vertical.
+    verticals_root = Rails.root.join("app/verticals")
+    Dir.children(verticals_root).sort.each do |name|
+      base = verticals_root.join(name)
+      %w[models models/concerns controllers services policies channels helpers].each do |sub|
+        path = base.join(sub)
+        config.eager_load_paths << path if Dir.exist?(path)
+      end
+    end
+
+    config.helpers_paths += Dir.children(verticals_root).sort
+                                      .map { |n| verticals_root.join(n, "helpers").to_s }
+                                      .select { |p| Dir.exist?(p) }
     config.middleware.insert_after Warden::Manager, TenantMiddleware
 
     # The application is fully Brazilian Portuguese: default locale, all
