@@ -13,6 +13,10 @@ x-rails: &rails
     FILE_WATCHER_POLLING: "true"
     LISTEN_POLLING: "true"
     LANG: en_US.UTF-8
+    # Defense-in-depth for CVE-2026-66066 class (Active Storage/libvips):
+    # block untrusted libvips operations even if a future regression
+    # reintroduces attacker-controlled variant parameters.
+    VIPS_BLOCK_UNTRUSTED: "1"
   depends_on:
     db:
       condition: service_healthy
@@ -73,6 +77,7 @@ services:
       RAILS_ENV: test
       FILE_WATCHER_POLLING: "true"
       LISTEN_POLLING: "true"
+      VIPS_BLOCK_UNTRUSTED: "1"
       LANG: en_US.UTF-8
     command: bundle exec rspec
 
