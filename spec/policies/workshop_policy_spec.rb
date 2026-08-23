@@ -1,6 +1,6 @@
 require "rails_helper"
 
-RSpec.describe KitchenPolicy do
+RSpec.describe WorkshopPolicy do
   let(:business) { create(:business) }
 
   def staff(role)
@@ -8,9 +8,9 @@ RSpec.describe KitchenPolicy do
   end
 
   describe "#show?" do
-    it "lets every staff role open the kitchen display" do
-      %i[owner cashier kitchen].each do |role|
-        expect(described_class.new(staff(role), :kitchen).show?).to be(true)
+    it "lets every staff role open the workshop display" do
+      %i[owner cashier workshop].each do |role|
+        expect(described_class.new(staff(role), :workshop).show?).to be(true)
       end
     end
   end

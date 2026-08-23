@@ -5,7 +5,7 @@ class Order < ApplicationRecord
   include BusinessScoped
   include TenantChild
 
-  enum :order_type, { local: "local", delivery: "delivery", pickup: "pickup" }, default: :local
+  enum :order_type, { local: "local", service_visit: "service_visit", pickup: "pickup" }, default: :local
   enum :status, {
     draft: "draft",
     open: "open",
@@ -27,7 +27,7 @@ class Order < ApplicationRecord
   has_many :payments, dependent: :restrict_with_exception
   has_many :order_events, dependent: :restrict_with_exception
   has_one :delivery_address, dependent: :restrict_with_exception, validate: true
-  has_one :delivery, dependent: :restrict_with_exception
+  has_one :service_visit, dependent: :restrict_with_exception
 
   validates :subtotal, :tax, :total, :delivery_fee, numericality: { greater_than_or_equal_to: 0 }
   validate :totals_consistent
@@ -37,13 +37,13 @@ class Order < ApplicationRecord
 
   scope :recent, -> { order(created_at: :desc) }
   scope :active, -> { where(status: %i[paid in_kitchen ready]) }
-  scope :kitchen_queue, -> do
+  scope :workshop_queue, -> do
     where(status: %i[paid in_kitchen])
       .includes(order_items: :order_item_addons)
       .order(Arel.sql("CASE kitchen_status WHEN 'in_progress' THEN 0 ELSE 1 END"), created_at: :asc)
   end
   scope :purchases, -> { where.not(status: %i[draft cancelled refunded]) }
-  scope :kitchen_completed, -> do
+  scope :workshop_completed, -> do
     where(kitchen_status: :done, status: :ready)
       .includes(order_items: :order_item_addons)
       .order(created_at: :desc)
@@ -100,7 +100,7 @@ class Order < ApplicationRecord
   end
 
   def delivery_address_required_for_delivery
-    return unless delivery?
+    return unless service_visit?
 
     errors.add(:delivery_address, :blank) if delivery_address.nil?
   end

@@ -10,7 +10,7 @@ RSpec.describe PaymentPolicy do
 
   let(:owner) { staff(:owner) }
   let(:cashier) { staff(:cashier) }
-  let(:kitchen) { staff(:kitchen) }
+  let(:workshop) { staff(:workshop) }
 
   def policy_for(user)
     described_class.new(user, order)
@@ -23,13 +23,13 @@ RSpec.describe PaymentPolicy do
     end
   end
 
-  it "denies kitchen staff from creating payments" do
-    expect(policy_for(kitchen).new?).to be(false)
-    expect(policy_for(kitchen).create?).to be(false)
+  it "denies workshop staff from creating payments" do
+    expect(policy_for(workshop).new?).to be(false)
+    expect(policy_for(workshop).create?).to be(false)
   end
 
   it "lets every staff role view payments" do
-    [ owner, cashier, kitchen ].each do |user|
+    [ owner, cashier, workshop ].each do |user|
       expect(policy_for(user).show?).to be(true)
     end
   end

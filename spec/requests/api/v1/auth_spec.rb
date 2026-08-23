@@ -34,9 +34,9 @@ RSpec.describe "API v1 authentication", type: :request do
     expect(response).to have_http_status(:unauthorized)
   end
 
-  it "forbids kitchen users from creating menu records" do
-    kitchen = Tenancy.with_business(business) { create(:user, :kitchen, business: business) }
-    raw = api_token_for(kitchen, scope: "writer")
+  it "forbids workshop users from creating catalog records" do
+    workshop = Tenancy.with_business(business) { create(:user, :workshop, business: business) }
+    raw = api_token_for(workshop, scope: "writer")
 
     post "/api/v1/categories", params: { category: { name: "Sobremesas" } },
          headers: { "Authorization" => "Bearer #{raw}" }

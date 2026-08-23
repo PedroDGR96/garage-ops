@@ -2,7 +2,7 @@
 # with an optional fast name search. Results are cached with a tenant-aware key
 # that includes the business menu version, which is bumped on every menu write
 # (see MenuInvalidatable), and the search term.
-class MenuQuery
+class CatalogQuery
   def self.call(business:, query: "", eager_load: true)
     new(business, query, eager_load).call
   end
@@ -23,7 +23,7 @@ class MenuQuery
 
   def cache_key
     version = Business.unscoped.where(id: business.id).pick(:menu_version) || 0
-    [ "menu", business.id, version, query, eager_load ]
+    [ "catalog", business.id, version, query, eager_load ]
   end
 
   def build_menu

@@ -1,6 +1,6 @@
 # Orders are viewable by all staff. The POS (create/update/pay) is a
 # cashier/owner surface. Cancelling an unpaid order is cashier work; cancelling
-# an order that already reached the kitchen requires the owner.
+# an order that already reached the workshop requires the owner.
 class OrderPolicy < ApplicationPolicy
   def index?
     staff?
@@ -42,10 +42,10 @@ class OrderPolicy < ApplicationPolicy
   end
 
   def start_cooking?
-    kitchen? || owner?
+    workshop? || owner?
   end
 
   def mark_ready?
-    kitchen? || owner?
+    workshop? || owner?
   end
 end

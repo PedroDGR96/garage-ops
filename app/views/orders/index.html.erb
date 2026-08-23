@@ -31,8 +31,8 @@
             <td class="px-4 py-3"><%= link_to "##{order.id}", order_path(order), class: "font-medium text-brand-600 hover:underline dark:text-brand-400" %></td>
             <td class="px-4 py-3"><%= t("orders.order_types.#{order.order_type}") %></td>
             <td class="px-4 py-3">
-              <% if order.delivery? && order.delivery %>
-                <span class="badge <%= order_status_badge_class(order.delivery.status) %>"><%= t("orders.delivery_statuses.#{order.delivery.status}") %></span>
+              <% if order.service_visit? && order.service_visit %>
+                <span class="badge <%= order_status_badge_class(order.service_visit.status) %>"><%= t("orders.service_visit_statuses.#{order.service_visit.status}") %></span>
               <% else %>
                 <span class="badge <%= order_status_badge_class(order.status) %>"><%= t("orders.statuses.#{order.status}") %></span>
               <% end %>
@@ -59,8 +59,8 @@
             <span class="text-base font-bold"><%= format_money(order.total) %></span>
           </div>
           <div class="mt-1 flex items-center justify-between">
-            <% if order.delivery? && order.delivery %>
-              <span class="badge <%= order_status_badge_class(order.delivery.status) %>"><%= t("orders.delivery_statuses.#{order.delivery.status}") %></span>
+            <% if order.service_visit? && order.service_visit %>
+              <span class="badge <%= order_status_badge_class(order.service_visit.status) %>"><%= t("orders.service_visit_statuses.#{order.service_visit.status}") %></span>
             <% else %>
               <span class="badge <%= order_status_badge_class(order.status) %>"><%= t("orders.statuses.#{order.status}") %></span>
             <% end %>

@@ -8,7 +8,7 @@ RSpec.describe "core boundary" do
   # classification is settled.
   FORBIDDEN = %w[
     Product Category MenuItem MenuSection MenuAddon Addon
-    KitchenOrder KitchenStation DeliveryRoute DeliveryRun
+    WorkshopOrder WorkshopStation DeliveryRoute DeliveryRun
     PosSession PosOrder CashRegister CashMovement CashDrawer
     Integration WebhookEndpoint Customer MenuInvalidatable
   ].freeze

@@ -4,7 +4,7 @@ RSpec.describe "Orders", type: :request do
   let(:business) { create(:business) }
   let(:owner) { staff(:owner) }
   let(:cashier) { staff(:cashier) }
-  let(:kitchen) { staff(:kitchen) }
+  let(:workshop) { staff(:workshop) }
 
   def staff(role)
     Tenancy.with_business(business) { create(:user, role, business: business) }
@@ -26,7 +26,7 @@ RSpec.describe "Orders", type: :request do
 
   describe "listing and details" do
     it "lets every staff role see the order list" do
-      [ owner, cashier, kitchen ].each do |user|
+      [ owner, cashier, workshop ].each do |user|
         login_as user, scope: :user
         get "/orders"
         expect(response).to have_http_status(:ok)
@@ -95,11 +95,11 @@ RSpec.describe "Orders", type: :request do
       expect(Tenancy.with_business(business) { open_order.reload }).to be_cancelled
     end
 
-    it "refuses a cashier to cancel an order already in the kitchen" do
+    it "refuses a cashier to cancel an order already in the workshop" do
       login_as cashier, scope: :user
-      kitchen_order = paid_order(status: "in_kitchen", total: 10.0)
+      workshop_order = paid_order(status: "in_kitchen", total: 10.0)
 
-      post "/orders/#{kitchen_order.id}/cancel"
+      post "/orders/#{workshop_order.id}/cancel"
 
       expect(response).to have_http_status(:forbidden)
     end

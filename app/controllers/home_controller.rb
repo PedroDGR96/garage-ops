@@ -10,7 +10,7 @@ class HomeController < AuthenticatedController
                                 .sum(:amount)
     @active_count = @today_orders.active.count
     @total_today = @today_orders.where.not(status: :draft).count
-    @kitchen_queue_count = Order.kitchen_queue.count
+    @workshop_queue_count = Order.workshop_queue.count
 
     last_week = 7.days.ago.beginning_of_day..Date.current.end_of_day
     @weekly_revenue = Payment.where(status: :succeeded, created_at: last_week).sum(:amount)

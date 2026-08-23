@@ -143,34 +143,34 @@ class OrderLifecycle
 
   def broadcast_kds_append
     Turbo::StreamsChannel.broadcast_append_to(
-      KitchenChannel.stream_name(Current.business.id),
-      target: "kitchen-queue-#{order.order_type}",
-      partial: "kitchen/ticket",
+      WorkshopChannel.stream_name(Current.business.id),
+      target: "workshop-queue-#{order.order_type}",
+      partial: "workshop/ticket",
       locals: { order: order }
     )
   end
 
   def broadcast_kds_replace
     Turbo::StreamsChannel.broadcast_replace_to(
-      KitchenChannel.stream_name(Current.business.id),
+      WorkshopChannel.stream_name(Current.business.id),
       target: ActionView::RecordIdentifier.dom_id(order),
-      partial: "kitchen/ticket",
+      partial: "workshop/ticket",
       locals: { order: order }
     )
   end
 
   def broadcast_kds_remove
     Turbo::StreamsChannel.broadcast_remove_to(
-      KitchenChannel.stream_name(Current.business.id),
+      WorkshopChannel.stream_name(Current.business.id),
       target: ActionView::RecordIdentifier.dom_id(order)
     )
   end
 
   def broadcast_kds_completed
     Turbo::StreamsChannel.broadcast_prepend_to(
-      KitchenChannel.stream_name(Current.business.id),
-      target: "kitchen-completed",
-      partial: "kitchen/completed_ticket",
+      WorkshopChannel.stream_name(Current.business.id),
+      target: "workshop-completed",
+      partial: "workshop/completed_ticket",
       locals: { order: order }
     )
   end

@@ -1,7 +1,7 @@
 class User < ApplicationRecord
   include BusinessScoped
 
-  ROLES = %w[owner admin cashier kitchen].freeze
+  ROLES = %w[owner admin cashier workshop].freeze
 
   devise :database_authenticatable, :validatable, :timeoutable, :lockable, :trackable
 

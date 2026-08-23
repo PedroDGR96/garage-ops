@@ -4,7 +4,7 @@ RSpec.describe CashRegisterPolicy do
   let(:business) { create(:business) }
   let(:owner) { Tenancy.with_business(business) { create(:user, :owner, business: business) } }
   let(:cashier) { Tenancy.with_business(business) { create(:user, :cashier, business: business) } }
-  let(:kitchen) { Tenancy.with_business(business) { create(:user, :kitchen, business: business) } }
+  let(:workshop) { Tenancy.with_business(business) { create(:user, :workshop, business: business) } }
 
   def policy_for(user, record = CashRegister)
     described_class.new(user, record)
@@ -14,7 +14,7 @@ RSpec.describe CashRegisterPolicy do
     it "allows all staff roles" do
       expect(policy_for(owner).index?).to be(true)
       expect(policy_for(cashier).index?).to be(true)
-      expect(policy_for(kitchen).index?).to be(true)
+      expect(policy_for(workshop).index?).to be(true)
     end
   end
 
@@ -22,7 +22,7 @@ RSpec.describe CashRegisterPolicy do
     it "allows all staff roles" do
       expect(policy_for(owner).show?).to be(true)
       expect(policy_for(cashier).show?).to be(true)
-      expect(policy_for(kitchen).show?).to be(true)
+      expect(policy_for(workshop).show?).to be(true)
     end
   end
 
@@ -32,8 +32,8 @@ RSpec.describe CashRegisterPolicy do
       expect(policy_for(cashier).create?).to be(true)
     end
 
-    it "denies kitchen" do
-      expect(policy_for(kitchen).create?).to be(false)
+    it "denies workshop" do
+      expect(policy_for(workshop).create?).to be(false)
     end
   end
 

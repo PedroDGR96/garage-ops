@@ -6,7 +6,7 @@ Rails.application.routes.draw do
   resource :settings, only: %i[edit update]
   resource :daily_report, only: :show
 
-  get "menu", to: "menu#show", as: :menu
+  get "catalog", to: "catalog#show", as: :catalog
 
   resource :pos, only: :show, controller: "pos" do
     post "cart", action: :add_item
@@ -34,9 +34,9 @@ Rails.application.routes.draw do
     resources :cash_movements, only: %i[create]
   end
 
-  get "kitchen", to: "kitchen#show"
-  post "kitchen/orders/:id/start", to: "kitchen#start", as: :kitchen_start
-  post "kitchen/orders/:id/done", to: "kitchen#done", as: :kitchen_done
+  get "workshop", to: "workshop#show"
+  post "workshop/orders/:id/start", to: "workshop#start", as: :workshop_start
+  post "workshop/orders/:id/done", to: "workshop#done", as: :workshop_done
 
   resources :categories, except: :show
   resources :products do

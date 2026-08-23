@@ -8,7 +8,7 @@ export default class extends Controller {
   }
 
   toggle() {
-    const delivery = this.selectTarget.value === "delivery"
+    const delivery = this.selectTarget.value === "service_visit"
     this.addressFieldsTarget.classList.toggle("hidden", !delivery)
     this.streetTarget.required = delivery
     this.cityTarget.required = delivery

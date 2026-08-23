@@ -9,13 +9,13 @@
         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>
         <span><%= t("layouts.nav.orders") %></span>
       <% end %>
-      <%= link_to kitchen_path, class: "flex flex-col items-center gap-0.5 px-2 py-1 text-xs min-w-[56px] min-h-[48px] justify-center #{request.path == kitchen_path ? 'text-brand-600 dark:text-brand-400' : 'text-slate-500 dark:text-slate-400'}" do %>
+      <%= link_to workshop_path, class: "flex flex-col items-center gap-0.5 px-2 py-1 text-xs min-w-[56px] min-h-[48px] justify-center #{request.path == workshop_path ? 'text-brand-600 dark:text-brand-400' : 'text-slate-500 dark:text-slate-400'}" do %>
         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C6.48 2 2 6 2 10h20c0-4-4.48-8-10-8z"/><path d="M2 12h20v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2z"/></svg>
-        <span><%= t("layouts.nav.kitchen") %></span>
+        <span><%= t("layouts.nav.workshop") %></span>
       <% end %>
       <%= link_to products_path, class: "flex flex-col items-center gap-0.5 px-2 py-1 text-xs min-w-[56px] min-h-[48px] justify-center #{request.path.start_with?(products_path) || request.path.start_with?(categories_path) ? 'text-brand-600 dark:text-brand-400' : 'text-slate-500 dark:text-slate-400'}" do %>
         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-        <span><%= t("layouts.nav.menu") %></span>
+        <span><%= t("layouts.nav.catalog") %></span>
       <% end %>
       <button type="button" data-action="click->more-menu#toggle" class="flex flex-col items-center gap-0.5 px-2 py-1 text-xs min-w-[56px] min-h-[48px] justify-center text-slate-500 dark:text-slate-400">
         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg>
@@ -34,9 +34,9 @@
         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>
         <span><%= t("layouts.nav.orders") %></span>
       <% end %>
-      <%= link_to menu_path, class: "flex flex-col items-center gap-0.5 px-2 py-1 text-xs min-w-[56px] min-h-[48px] justify-center #{request.path == menu_path ? 'text-brand-600 dark:text-brand-400' : 'text-slate-500 dark:text-slate-400'}" do %>
+      <%= link_to catalog_path, class: "flex flex-col items-center gap-0.5 px-2 py-1 text-xs min-w-[56px] min-h-[48px] justify-center #{request.path == catalog_path ? 'text-brand-600 dark:text-brand-400' : 'text-slate-500 dark:text-slate-400'}" do %>
         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-        <span><%= t("layouts.nav.menu") %></span>
+        <span><%= t("layouts.nav.catalog") %></span>
       <% end %>
       <%= link_to cash_registers_path, class: "flex flex-col items-center gap-0.5 px-2 py-1 text-xs min-w-[56px] min-h-[48px] justify-center #{request.path.start_with?(cash_registers_path) ? 'text-brand-600 dark:text-brand-400' : 'text-slate-500 dark:text-slate-400'}" do %>
         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M12 8v8m-4-4h8"/></svg>
@@ -51,13 +51,13 @@
         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>
         <span><%= t("layouts.nav.orders") %></span>
       <% end %>
-      <%= link_to kitchen_path, class: "flex flex-col items-center gap-0.5 px-2 py-1 text-xs min-w-[56px] min-h-[48px] justify-center #{request.path == kitchen_path ? 'text-brand-600 dark:text-brand-400' : 'text-slate-500 dark:text-slate-400'}" do %>
+      <%= link_to workshop_path, class: "flex flex-col items-center gap-0.5 px-2 py-1 text-xs min-w-[56px] min-h-[48px] justify-center #{request.path == workshop_path ? 'text-brand-600 dark:text-brand-400' : 'text-slate-500 dark:text-slate-400'}" do %>
         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C6.48 2 2 6 2 10h20c0-4-4.48-8-10-8z"/><path d="M2 12h20v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2z"/></svg>
-        <span><%= t("layouts.nav.kitchen") %></span>
+        <span><%= t("layouts.nav.workshop") %></span>
       <% end %>
-      <%= link_to menu_path, class: "flex flex-col items-center gap-0.5 px-2 py-1 text-xs min-w-[56px] min-h-[48px] justify-center #{request.path == menu_path ? 'text-brand-600 dark:text-brand-400' : 'text-slate-500 dark:text-slate-400'}" do %>
+      <%= link_to catalog_path, class: "flex flex-col items-center gap-0.5 px-2 py-1 text-xs min-w-[56px] min-h-[48px] justify-center #{request.path == catalog_path ? 'text-brand-600 dark:text-brand-400' : 'text-slate-500 dark:text-slate-400'}" do %>
         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-        <span><%= t("layouts.nav.menu") %></span>
+        <span><%= t("layouts.nav.catalog") %></span>
       <% end %>
     <% end %>
   </div>

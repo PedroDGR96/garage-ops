@@ -1,6 +1,6 @@
 require "rails_helper"
 
-RSpec.describe "Menu management", type: :request do
+RSpec.describe "Catalog management", type: :request do
   let(:business) { create(:business) }
 
   def staff(role)
@@ -10,10 +10,10 @@ RSpec.describe "Menu management", type: :request do
   let(:owner) { staff(:owner) }
   let(:cashier) { staff(:cashier) }
 
-  describe "owner builds a menu" do
+  describe "owner builds a catalog" do
     before { login_as owner, scope: :user }
 
-    it "creates a category, product with variant and add-ons, and shows it in the POS menu" do
+    it "creates a category, product with variant and add-ons, and shows it in the POS catalog" do
       post "/categories", params: { category: { name: "Lanches", position: 1, active: "1" } }
       expect(response).to redirect_to(categories_path)
       category = Tenancy.with_business(business) { Category.find_by(name: "Lanches") }
@@ -53,7 +53,7 @@ RSpec.describe "Menu management", type: :request do
       expect(response.body).to include("R$ 15,50")
     end
 
-    it "archives a product so it leaves the POS menu" do
+    it "archives a product so it leaves the POS catalog" do
       category = Tenancy.with_business(business) { create(:category, business: business) }
       product = Tenancy.with_business(business) { create(:product, business: business, category: category, name: "Coxinha") }
 
@@ -64,7 +64,7 @@ RSpec.describe "Menu management", type: :request do
     end
   end
 
-  describe "cashier reads the menu" do
+  describe "cashier reads the catalog" do
     before do
       login_as cashier, scope: :user
       @category = Tenancy.with_business(business) { create(:category, business: business, name: "Bebidas") }
@@ -74,7 +74,7 @@ RSpec.describe "Menu management", type: :request do
     end
 
     it "sees the menu grouped by category with BRL prices" do
-      get "/menu"
+      get "/catalog"
 
       expect(response).to have_http_status(:ok)
       expect(response.body).to include("Bebidas")
@@ -82,20 +82,20 @@ RSpec.describe "Menu management", type: :request do
       expect(response.body).to include("R$ 6,00")
     end
 
-    it "searches the menu by product name" do
-      get "/menu?query=SUCO"
+    it "searches the catalog by product name" do
+      get "/catalog?query=SUCO"
 
       expect(response.body).to include("Suco de Laranja")
     end
 
     it "shows an empty state for a search without results" do
-      get "/menu?query=nao-existe"
+      get "/catalog?query=nao-existe"
 
-      expect(response.body).to include(I18n.t("menu.empty_search"))
+      expect(response.body).to include(I18n.t("catalog.empty_search"))
     end
   end
 
-  describe "cashier cannot edit the menu" do
+  describe "cashier cannot edit the catalog" do
     before { login_as cashier, scope: :user }
 
     let(:category) { Tenancy.with_business(business) { create(:category, business: business) } }

@@ -4,7 +4,7 @@ RSpec.describe "Customers", type: :request do
   let(:business) { create(:business) }
   let(:owner) { staff(:owner) }
   let(:cashier) { staff(:cashier) }
-  let(:kitchen) { staff(:kitchen) }
+  let(:workshop) { staff(:workshop) }
 
   def staff(role)
     Tenancy.with_business(business) { create(:user, role, business: business) }
@@ -16,7 +16,7 @@ RSpec.describe "Customers", type: :request do
 
   describe "listing and search" do
     it "lets every staff role see the customer list" do
-      [ owner, cashier, kitchen ].each do |user|
+      [ owner, cashier, workshop ].each do |user|
         login_as user, scope: :user
         get "/customers"
         expect(response).to have_http_status(:ok)
@@ -109,8 +109,8 @@ RSpec.describe "Customers", type: :request do
   end
 
   describe "authorization" do
-    it "forbids kitchen from creating customers" do
-      login_as kitchen, scope: :user
+    it "forbids workshop from creating customers" do
+      login_as workshop, scope: :user
       get "/customers/new"
       expect(response).to have_http_status(:forbidden)
     end

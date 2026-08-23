@@ -9,7 +9,7 @@ RSpec.describe "Authorization", type: :request do
 
   let(:owner) { staff(:owner) }
   let(:cashier) { staff(:cashier) }
-  let(:kitchen) { staff(:kitchen) }
+  let(:workshop) { staff(:workshop) }
 
   def reload_user(user)
     Tenancy.with_business(business) { user.reload }
@@ -17,7 +17,7 @@ RSpec.describe "Authorization", type: :request do
 
   describe "role access matrix" do
     it "lets every role reach the home page" do
-      [ owner, cashier, kitchen ].each do |user|
+      [ owner, cashier, workshop ].each do |user|
         login_as user, scope: :user
         get "/"
 
@@ -42,9 +42,9 @@ RSpec.describe "Authorization", type: :request do
       post "/users", params: { user: { name: "New Staff", email: "new@example.test", role: "cashier", password: "password123" } }
       expect(response).to redirect_to("/users")
 
-      patch "/users/#{target.id}", params: { user: { role: "kitchen" } }
+      patch "/users/#{target.id}", params: { user: { role: "workshop" } }
       expect(response).to redirect_to("/users")
-      expect(reload_user(target)).to be_kitchen
+      expect(reload_user(target)).to be_workshop
     end
 
     it "lets the owner edit settings" do
@@ -72,8 +72,8 @@ RSpec.describe "Authorization", type: :request do
       expect(User.unscoped.where(email: "intruder@example.test")).to be_empty
     end
 
-    it "forbids the kitchen from managing users or settings" do
-      login_as kitchen, scope: :user
+    it "forbids the workshop from managing users or settings" do
+      login_as workshop, scope: :user
 
       get "/users"
       expect(response).to have_http_status(:forbidden)
@@ -88,14 +88,14 @@ RSpec.describe "Authorization", type: :request do
 
     it "forbids a cashier from editing other users" do
       login_as cashier, scope: :user
-      target = Tenancy.with_business(business) { create(:user, :kitchen, business: business) }
+      target = Tenancy.with_business(business) { create(:user, :workshop, business: business) }
 
       get "/users/#{target.id}/edit"
       expect(response).to have_http_status(:forbidden)
 
       patch "/users/#{target.id}", params: { user: { role: "owner" } }
       expect(response).to have_http_status(:forbidden)
-      expect(reload_user(target)).to be_kitchen
+      expect(reload_user(target)).to be_workshop
     end
   end
 

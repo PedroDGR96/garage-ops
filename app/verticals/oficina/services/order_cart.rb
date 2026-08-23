@@ -108,7 +108,7 @@ class OrderCart
   def set_order_type(order_type, delivery_address_attributes: nil)
     ensure_open_cart!
 
-    if order_type == "delivery"
+    if order_type == "service_visit"
       raise CartClosedError, "Endereço de entrega obrigatório" if delivery_address_attributes.blank?
 
       order.build_delivery_address(delivery_address_attributes)

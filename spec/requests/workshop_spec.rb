@@ -1,10 +1,10 @@
 require "rails_helper"
 
-RSpec.describe "Kitchen display", type: :request do
+RSpec.describe "Workshop display", type: :request do
   let(:business) { create(:business) }
   let(:owner) { staff(:owner) }
   let(:cashier) { staff(:cashier) }
-  let(:kitchen) { staff(:kitchen) }
+  let(:workshop) { staff(:workshop) }
 
   def staff(role)
     Tenancy.with_business(business) { create(:user, role, business: business) }
@@ -20,10 +20,10 @@ RSpec.describe "Kitchen display", type: :request do
   end
 
   describe "access" do
-    it "lets every staff role open the kitchen display" do
-      [ owner, cashier, kitchen ].each do |user|
+    it "lets every staff role open the workshop display" do
+      [ owner, cashier, workshop ].each do |user|
         login_as user, scope: :user
-        get "/kitchen"
+        get "/workshop"
         expect(response).to have_http_status(:ok)
         logout(:user)
       end
@@ -31,7 +31,7 @@ RSpec.describe "Kitchen display", type: :request do
   end
 
   describe "queue" do
-    before { login_as kitchen, scope: :user }
+    before { login_as workshop, scope: :user }
 
     it "lists only paid orders waiting or in progress" do
       waiting = paid_order(status: "paid", kitchen_status: "pending")
@@ -39,7 +39,7 @@ RSpec.describe "Kitchen display", type: :request do
       done = paid_order(status: "ready", kitchen_status: "done")
       draft = Tenancy.with_business(business) { create(:order, business: business) }
 
-      get "/kitchen"
+      get "/workshop"
 
       expect(response.body).to include(%(id="order_#{waiting.id}"))
       expect(response.body).to include(%(id="order_#{cooking.id}"))
@@ -49,14 +49,14 @@ RSpec.describe "Kitchen display", type: :request do
   end
 
   describe "cooking" do
-    before { login_as kitchen, scope: :user }
+    before { login_as workshop, scope: :user }
 
     it "starts cooking a paid order" do
       order = paid_order(status: "paid", kitchen_status: "pending")
 
-      post "/kitchen/orders/#{order.id}/start"
+      post "/workshop/orders/#{order.id}/start"
 
-      expect(response).to redirect_to("/kitchen")
+      expect(response).to redirect_to("/workshop")
       expect(Tenancy.with_business(business) { order.reload }).to be_in_kitchen
       expect(Tenancy.with_business(business) { order.kitchen_status }).to eq("in_progress")
     end
@@ -64,9 +64,9 @@ RSpec.describe "Kitchen display", type: :request do
     it "marks an in-progress order ready" do
       order = paid_order(status: "in_kitchen", kitchen_status: "in_progress")
 
-      post "/kitchen/orders/#{order.id}/done"
+      post "/workshop/orders/#{order.id}/done"
 
-      expect(response).to redirect_to("/kitchen")
+      expect(response).to redirect_to("/workshop")
       expect(Tenancy.with_business(business) { order.reload }).to be_ready
       expect(Tenancy.with_business(business) { order.kitchen_status }).to eq("done")
     end
@@ -74,9 +74,9 @@ RSpec.describe "Kitchen display", type: :request do
     it "refuses to start an unpaid order without a 500" do
       open = Tenancy.with_business(business) { create(:order, :open, business: business) }
 
-      post "/kitchen/orders/#{open.id}/start"
+      post "/workshop/orders/#{open.id}/start"
 
-      expect(response).to redirect_to("/kitchen")
+      expect(response).to redirect_to("/workshop")
       expect(flash[:alert]).to be_present
       expect(Tenancy.with_business(business) { open.reload }).to be_open
     end
@@ -84,35 +84,35 @@ RSpec.describe "Kitchen display", type: :request do
     it "refuses to mark a not-started order done" do
       order = paid_order(status: "paid", kitchen_status: "pending")
 
-      post "/kitchen/orders/#{order.id}/done"
+      post "/workshop/orders/#{order.id}/done"
 
-      expect(response).to redirect_to("/kitchen")
+      expect(response).to redirect_to("/workshop")
       expect(flash[:alert]).to be_present
       expect(Tenancy.with_business(business) { order.reload }).not_to be_ready
     end
   end
 
   describe "completed panel" do
-    before { login_as kitchen, scope: :user }
+    before { login_as workshop, scope: :user }
 
     it "lists recently finished orders with the prep timer markup" do
       done = paid_order(status: "ready", kitchen_status: "done")
       Tenancy.with_business(business) { done.update!(finished_at: Time.current) }
 
-      get "/kitchen"
+      get "/workshop"
 
       expect(response.body).to include("completed_order_#{done.id}")
-      expect(response.body).to include(I18n.t("kitchen.completed"))
+      expect(response.body).to include(I18n.t("workshop.completed"))
       expect(response.body).to include("Pronto às")
     end
 
     it "flags overdue tickets" do
       paid_order(status: "in_kitchen", kitchen_status: "in_progress", started_at: 20.minutes.ago)
 
-      get "/kitchen"
+      get "/workshop"
 
       expect(response.body).to include("is-overdue")
-      expect(response.body).to include(I18n.t("kitchen.overdue"))
+      expect(response.body).to include(I18n.t("workshop.overdue"))
     end
   end
 
@@ -121,11 +121,11 @@ RSpec.describe "Kitchen display", type: :request do
       login_as owner, scope: :user
       order = paid_order(status: "paid", kitchen_status: "pending")
 
-      post "/kitchen/orders/#{order.id}/start"
-      expect(response).to redirect_to("/kitchen")
+      post "/workshop/orders/#{order.id}/start"
+      expect(response).to redirect_to("/workshop")
 
-      post "/kitchen/orders/#{order.id}/done"
-      expect(response).to redirect_to("/kitchen")
+      post "/workshop/orders/#{order.id}/done"
+      expect(response).to redirect_to("/workshop")
       expect(Tenancy.with_business(business) { order.reload }).to be_ready
     end
 
@@ -133,7 +133,7 @@ RSpec.describe "Kitchen display", type: :request do
       login_as cashier, scope: :user
       order = paid_order(status: "paid", kitchen_status: "pending")
 
-      post "/kitchen/orders/#{order.id}/start"
+      post "/workshop/orders/#{order.id}/start"
 
       expect(response).to have_http_status(:forbidden)
       expect(Tenancy.with_business(business) { order.reload }).not_to be_in_kitchen

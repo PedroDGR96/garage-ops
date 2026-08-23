@@ -5,8 +5,8 @@
   <%= link_to t("layouts.nav.daily_report"), daily_report_path, class: nav_link_class(request.path.start_with?(daily_report_path)) %>
   <%= link_to t("layouts.nav.orders"), orders_path, class: nav_link_class(request.path.start_with?(orders_path)) %>
   <%= link_to t("layouts.nav.customers"), customers_path, class: nav_link_class(request.path.start_with?(customers_path)) %>
-  <%= link_to t("layouts.nav.menu"), categories_path, class: nav_link_class(request.path.start_with?(categories_path)) %>
-  <%= link_to t("layouts.nav.kitchen"), kitchen_path, class: nav_link_class(request.path == kitchen_path) %>
+  <%= link_to t("layouts.nav.catalog"), categories_path, class: nav_link_class(request.path.start_with?(categories_path)) %>
+  <%= link_to t("layouts.nav.workshop"), workshop_path, class: nav_link_class(request.path == workshop_path) %>
   <%= link_to t("layouts.nav.staff"), users_path, class: nav_link_class(request.path.start_with?(users_path)) %>
   <%= link_to t("layouts.nav.settings"), edit_settings_path, class: nav_link_class(request.path.start_with?(settings_path)) %>
 <% elsif current_user.cashier? %>
@@ -14,9 +14,9 @@
   <%= link_to t("layouts.nav.cash_register"), cash_registers_path, class: nav_link_class(request.path.start_with?(cash_registers_path)) %>
   <%= link_to t("layouts.nav.orders"), orders_path, class: nav_link_class(request.path.start_with?(orders_path)) %>
   <%= link_to t("layouts.nav.customers"), customers_path, class: nav_link_class(request.path.start_with?(customers_path)) %>
-  <%= link_to t("layouts.nav.menu"), menu_path, class: nav_link_class(request.path == menu_path) %>
+  <%= link_to t("layouts.nav.catalog"), catalog_path, class: nav_link_class(request.path == catalog_path) %>
 <% else %>
   <%= link_to t("layouts.nav.orders"), orders_path, class: nav_link_class(request.path.start_with?(orders_path)) %>
-  <%= link_to t("layouts.nav.menu"), menu_path, class: nav_link_class(request.path == menu_path) %>
-  <%= link_to t("layouts.nav.kitchen"), kitchen_path, class: nav_link_class(request.path == kitchen_path) %>
+  <%= link_to t("layouts.nav.catalog"), catalog_path, class: nav_link_class(request.path == catalog_path) %>
+  <%= link_to t("layouts.nav.workshop"), workshop_path, class: nav_link_class(request.path == workshop_path) %>
 <% end %>

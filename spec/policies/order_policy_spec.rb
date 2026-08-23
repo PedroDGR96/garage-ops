@@ -12,8 +12,8 @@ RSpec.describe OrderPolicy do
   end
 
   describe "#start_cooking? / #mark_ready?" do
-    it "lets kitchen staff and owners drive cooking transitions" do
-      [ :kitchen, :owner ].each do |role|
+    it "lets workshop staff and owners drive cooking transitions" do
+      [ :workshop, :owner ].each do |role|
         policy = described_class.new(staff(role), order)
         expect(policy.start_cooking?).to be(true)
         expect(policy.mark_ready?).to be(true)
