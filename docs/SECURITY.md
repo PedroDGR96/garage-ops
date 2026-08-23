@@ -50,6 +50,6 @@ cert generated per container). Postgres and Redis publish on loopback only.
 
 - Digest-pin base images and add a container scanner step.
 - SBOM emission per release.
-- Role-posture hardening port (timeouts/connlimit, PUBLIC schema revoke,
-  audit-log privilege revocation) — needs reviewed SQL migration surgery,
-  not an overnight change.
+
+Role-posture hardening (migrator ownership, resource limits, PUBLIC schema
+revoke, audit tamper-evidence) ported 2026-08-23 — see `spec/rls/` suite.
