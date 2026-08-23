@@ -29,11 +29,11 @@ Tenancy.with_business(business) do
     r.opening_amount = 100.00
   end
 
-  # Seed a set of live orders (once) so every screen — POS, checkout, kitchen,
+  # Seed a set of live orders (once) so every screen — POS, checkout, workshop,
   # orders, home dashboard — has content. Tagged via the partial payment's
   # gateway_reference so re-running the script does not pile up more.
   unless business.payments.exists?(gateway_reference: "demo_partial")
-    kitchen_user = User.find_by!(email: "kitchen@garage.local")
+    workshop_user = User.find_by!(email: "workshop@garage.local")
     maria = Customer.find_or_create_by!(business: business, phone: "11912345678") do |c|
       c.name = "Maria Silva"
     end
@@ -57,35 +57,35 @@ Tenancy.with_business(business) do
       partial.payments.build(method: "pix", amount: 20.00, gateway_reference: "demo_partial")
     )
 
-    # In the kitchen — kitchen display shows it in the queue.
-    in_kitchen = make_order.call([ [ x_burger, 2 ] ])
-    OrderLifecycle.new(in_kitchen, cashier).record_payment!(
-      in_kitchen.payments.build(method: "cash", amount: in_kitchen.total)
+    # In the workshop — workshop display shows it in the queue.
+    __INWORKSHOP__ = make_order.call([ [ x_burger, 2 ] ])
+    OrderLifecycle.new(__INWORKSHOP__, cashier).record_payment!(
+      __INWORKSHOP__.payments.build(method: "cash", amount: __INWORKSHOP__.total)
     )
-    OrderLifecycle.new(in_kitchen, kitchen_user).start_cooking!
+    OrderLifecycle.new(__INWORKSHOP__, workshop_user).start_cooking!
 
     # Ready for pickup — shows on the completed rail with the customer attached.
     ready = make_order.call([ [ x_burger, 1 ], [ batata_frita, 1 ], [ suco, 2 ] ], customer: maria)
     OrderLifecycle.new(ready, cashier).record_payment!(
       ready.payments.build(method: "card", amount: ready.total)
     )
-    OrderLifecycle.new(ready, kitchen_user).start_cooking!
-    OrderLifecycle.new(ready, kitchen_user).mark_ready!
+    OrderLifecycle.new(ready, workshop_user).start_cooking!
+    OrderLifecycle.new(ready, workshop_user).mark_ready!
 
     # Completed — feeds the customer history and today's revenue.
     completed = make_order.call([ [ suco, 3 ] ], customer: maria)
     OrderLifecycle.new(completed, cashier).record_payment!(
       completed.payments.build(method: "pix", amount: completed.total)
     )
-    OrderLifecycle.new(completed, kitchen_user).start_cooking!
-    OrderLifecycle.new(completed, kitchen_user).mark_ready!
+    OrderLifecycle.new(completed, workshop_user).start_cooking!
+    OrderLifecycle.new(completed, workshop_user).mark_ready!
     OrderLifecycle.new(completed, cashier).complete!
   end
 
-  # Seed one delivery order (once) so the kitchen delivery rail and the order
+  # Seed one delivery order (once) so the workshop delivery rail and the order
   # ticket show the address. Tagged via gateway_reference for idempotency.
   unless business.payments.exists?(gateway_reference: "demo_delivery")
-    kitchen_user = User.find_by!(email: "kitchen@garage.local")
+    workshop_user = User.find_by!(email: "workshop@garage.local")
     maria = Customer.find_or_create_by!(business: business, phone: "11912345678") do |c|
       c.name = "Maria Silva"
     end
@@ -110,7 +110,7 @@ Tenancy.with_business(business) do
     OrderLifecycle.new(delivery_order, cashier).record_payment!(
       delivery_order.payments.build(method: "pix", amount: delivery_order.total, gateway_reference: "demo_delivery")
     )
-    OrderLifecycle.new(delivery_order, kitchen_user).start_cooking!
+    OrderLifecycle.new(delivery_order, workshop_user).start_cooking!
   end
 
   puts "Demo data ensured: category=#{category.name}, products=#{products.size}, " \

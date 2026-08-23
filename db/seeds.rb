@@ -13,7 +13,7 @@ Tenancy.with_business(business) do
   {
     "owner@garage.local" => { name: "Oficina Owner", role: "owner" },
     "cashier@garage.local" => { name: "Caixa", role: "cashier" },
-    "kitchen@garage.local" => { name: "Mecânico", role: "kitchen" }
+    "workshop@garage.local" => { name: "Mecânico", role: "workshop" }
   }.each do |email, attributes|
     user = User.find_or_initialize_by(email: email)
     user.name = attributes[:name]

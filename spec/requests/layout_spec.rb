@@ -16,8 +16,8 @@ RSpec.describe "App shell", type: :request do
     expect(response.body).to include("Sair")
   end
 
-  it "renders the POS/KDS bottom bar for cashiers and kitchen staff" do
-    [ :cashier, :kitchen ].each do |role|
+  it "renders the POS/KDS bottom bar for cashiers and workshop staff" do
+    [ :cashier, :workshop ].each do |role|
       login_as staff(role), scope: :user
       get "/"
 

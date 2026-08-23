@@ -1,6 +1,6 @@
 import { Controller } from "@hotwired/stimulus"
 
-// Plays a short chime when a new ticket lands in the kitchen queue. Sound is
+// Plays a short chime when a new ticket lands in the workshop queue. Sound is
 // OFF by default and only activates after the staff member clicks the button:
 // that click is the user gesture that unlocks the AudioContext, satisfying the
 // browser autoplay policy (no sound before an explicit interaction).
@@ -39,7 +39,7 @@ export default class extends Controller {
     if (!stream) return
     const action = stream.getAttribute("action")
     const target = stream.getAttribute("target")
-    if ((action === "append" || action === "prepend") && target && target.startsWith("kitchen-queue-")) {
+    if ((action === "append" || action === "prepend") && target && target.startsWith("workshop-queue-")) {
       this.chime()
     }
   }

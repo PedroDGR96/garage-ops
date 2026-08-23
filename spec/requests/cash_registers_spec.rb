@@ -4,7 +4,7 @@ RSpec.describe "Cash Registers", type: :request do
   let(:business) { create(:business) }
   let(:owner) { staff(:owner) }
   let(:cashier) { staff(:cashier) }
-  let(:kitchen) { staff(:kitchen) }
+  let(:workshop) { staff(:workshop) }
 
   def staff(role)
     Tenancy.with_business(business) { create(:user, role, business: business) }
@@ -12,7 +12,7 @@ RSpec.describe "Cash Registers", type: :request do
 
   describe "GET /cash_registers" do
     it "allows all staff roles" do
-      [ owner, cashier, kitchen ].each do |user|
+      [ owner, cashier, workshop ].each do |user|
         login_as user, scope: :user
         get cash_registers_path
         expect(response).to have_http_status(:ok)

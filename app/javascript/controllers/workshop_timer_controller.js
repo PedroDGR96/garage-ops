@@ -1,6 +1,6 @@
 import { Controller } from "@hotwired/stimulus"
 
-// Counts kitchen prep time up every second and flags the ticket as overdue
+// Counts workshop prep time up every second and flags the ticket as overdue
 // once it passes the configured threshold. Overdue toggles a class on the
 // ticket root so it is easy to target in Tailwind/CSS.
 export default class extends Controller {

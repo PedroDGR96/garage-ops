@@ -1,23 +1,23 @@
 <% can_start = local_assigns.fetch(:can_start, true) %>
 <% can_mark_ready = local_assigns.fetch(:can_mark_ready, true) %>
 <div id="<%= dom_id(order) %>"
-     class="card p-4 <%= kitchen_overdue?(order) ? "is-overdue" : "" %>"
-     data-controller="kitchen-timer"
-     data-kitchen-timer-start-value="<%= ((order.started_at || order.created_at).to_f * 1000).round %>"
-     data-kitchen-timer-overdue-after-value="<%= kitchen_overdue_threshold %>">
+     class="card p-4 <%= workshop_overdue?(order) ? "is-overdue" : "" %>"
+     data-controller="workshop-timer"
+     data-workshop-timer-start-value="<%= ((order.started_at || order.created_at).to_f * 1000).round %>"
+     data-workshop-timer-overdue-after-value="<%= workshop_overdue_threshold %>">
   <div class="flex items-center justify-between">
     <h3 class="text-lg font-semibold">#<%= order.id %></h3>
     <div class="flex items-center gap-2">
       <span class="badge <%= order_status_badge_class(order.kitchen_status) %>"><%= t("orders.kitchen_statuses.#{order.kitchen_status}") %></span>
-      <span class="badge <%= kitchen_prep_badge_class(order) %>">
-        <%= t("kitchen.prep_time", elapsed: format_prep_time(kitchen_prep_elapsed(order))) %>
+      <span class="badge <%= workshop_prep_badge_class(order) %>">
+        <%= t("workshop.prep_time", elapsed: format_prep_time(workshop_prep_elapsed(order))) %>
       </span>
     </div>
   </div>
 
   <div class="mt-2 flex items-center gap-2">
-    <span class="font-mono text-sm text-slate-600 dark:text-slate-300" data-kitchen-timer-target="elapsed"><%= format_prep_time(kitchen_prep_elapsed(order)) %></span>
-    <span class="badge badge-danger" data-kitchen-timer-target="overdue" hidden><%= t("kitchen.overdue") %></span>
+    <span class="font-mono text-sm text-slate-600 dark:text-slate-300" data-workshop-timer-target="elapsed"><%= format_prep_time(workshop_prep_elapsed(order)) %></span>
+    <span class="badge badge-danger" data-workshop-timer-target="overdue" hidden><%= t("workshop.overdue") %></span>
   </div>
 
   <ul class="mt-3 divide-y divide-slate-100 text-sm dark:divide-slate-800">
@@ -40,9 +40,9 @@
 
   <div class="mt-3 flex gap-2">
     <% if order.kitchen_status == "pending" && can_start %>
-      <%= button_to t("kitchen.start"), kitchen_start_path(order), method: :post, class: "btn btn-primary min-h-[48px] text-base font-semibold w-full active:bg-brand-700", data: { action: "click->haptic#vibrate" } %>
+      <%= button_to t("workshop.start"), workshop_start_path(order), method: :post, class: "btn btn-primary min-h-[48px] text-base font-semibold w-full active:bg-brand-700", data: { action: "click->haptic#vibrate" } %>
     <% elsif order.kitchen_status == "in_progress" && can_mark_ready %>
-      <%= button_to t("kitchen.ready_btn"), kitchen_done_path(order), method: :post, class: "btn btn-success min-h-[48px] text-base font-semibold w-full active:bg-emerald-600", data: { action: "click->haptic#vibrate" } %>
+      <%= button_to t("workshop.ready_btn"), workshop_done_path(order), method: :post, class: "btn btn-success min-h-[48px] text-base font-semibold w-full active:bg-emerald-600", data: { action: "click->haptic#vibrate" } %>
     <% end %>
   </div>
 </div>

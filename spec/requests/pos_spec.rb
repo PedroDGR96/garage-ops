@@ -4,7 +4,7 @@ RSpec.describe "Point of Sale", type: :request do
   let(:business) { create(:business) }
   let(:owner) { staff(:owner) }
   let(:cashier) { staff(:cashier) }
-  let(:kitchen) { staff(:kitchen) }
+  let(:workshop) { staff(:workshop) }
 
   def staff(role)
     Tenancy.with_business(business) { create(:user, role, business: business) }
@@ -27,8 +27,8 @@ RSpec.describe "Point of Sale", type: :request do
       end
     end
 
-    it "forbids kitchen staff from the POS" do
-      login_as kitchen, scope: :user
+    it "forbids workshop staff from the POS" do
+      login_as workshop, scope: :user
       get "/pos"
       expect(response).to have_http_status(:forbidden)
     end
@@ -105,7 +105,7 @@ RSpec.describe "Point of Sale", type: :request do
 
       post "/pos/confirm", params: {
         order: {
-          order_type: "delivery",
+          order_type: "service_visit",
           delivery_address: { street: "Rua A", number: "10", neighborhood: "Centro", city: "São Paulo", state: "SP" }
         }
       }
@@ -114,12 +114,12 @@ RSpec.describe "Point of Sale", type: :request do
       Tenancy.with_business(business) do
         order.reload
         expect(order).to be_open
-        expect(order).to be_delivery
+        expect(order).to be_service_visit
         expect(order.delivery_fee).to eq(7.0)
         expect(order.delivery_address).to be_present
         expect(order.delivery_address.street).to eq("Rua A")
-        expect(order.delivery).to be_present
-        expect(order.delivery).to be_pending
+        expect(order.service_visit).to be_present
+        expect(order.service_visit).to be_pending
       end
     end
 
@@ -127,7 +127,7 @@ RSpec.describe "Point of Sale", type: :request do
       product
       post "/pos/cart", params: { product_id: product.id, quantity: 1 }
 
-      post "/pos/confirm", params: { order: { order_type: "delivery" } }
+      post "/pos/confirm", params: { order: { order_type: "service_visit" } }
 
       expect(response).to redirect_to(pos_path)
       expect(flash[:alert]).to be_present
@@ -139,7 +139,7 @@ RSpec.describe "Point of Sale", type: :request do
 
       post "/pos/confirm", params: {
         order: {
-          order_type: "delivery",
+          order_type: "service_visit",
           delivery_address: { street: "Rua A" }
         }
       }

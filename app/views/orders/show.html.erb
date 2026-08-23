@@ -26,9 +26,9 @@
       </div>
     <% end %>
 
-    <% if @order.delivery? %>
+    <% if @order.service_visit? %>
       <div class="mt-4 card p-4">
-        <h2 class="text-sm font-semibold"><%= t("orders.delivery") %></h2>
+        <h2 class="text-sm font-semibold"><%= t("orders.service_visit") %></h2>
         <% if @order.delivery_address %>
           <dl class="mt-2 space-y-1 text-sm">
             <div><dt class="inline text-xs text-slate-500 dark:text-slate-400"><%= t("activerecord.attributes.delivery_address.street") %>:</dt> <dd class="inline font-medium"><%= @order.delivery_address.street %><%= ", #{@order.delivery_address.number}" if @order.delivery_address.number.present? %></dd></div>
@@ -42,9 +42,9 @@
             <% end %>
           </dl>
         <% end %>
-        <% if @order.delivery %>
+        <% if @order.service_visit %>
           <div class="mt-2 text-sm">
-            <span class="badge <%= order_status_badge_class(@order.delivery.status) %>"><%= t("orders.delivery_statuses.#{@order.delivery.status}") %></span>
+            <span class="badge <%= order_status_badge_class(@order.service_visit.status) %>"><%= t("orders.service_visit_statuses.#{@order.service_visit.status}") %></span>
           </div>
         <% end %>
       </div>

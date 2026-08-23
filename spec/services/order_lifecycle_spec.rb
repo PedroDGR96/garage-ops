@@ -108,8 +108,8 @@ RSpec.describe OrderLifecycle do
     end
   end
 
-  describe "kitchen transitions" do
-    it "moves a paid order into the kitchen and starts it" do
+  describe "workshop transitions" do
+    it "moves a paid order into the workshop and starts it" do
       order = build_order(:paid)
 
       lifecycle(order).start_cooking!
@@ -119,7 +119,7 @@ RSpec.describe OrderLifecycle do
       expect(order.started_at).to be_within(2.seconds).of(Time.current)
     end
 
-    it "marks a kitchen order as ready" do
+    it "marks a workshop order as ready" do
       order = build_order(:in_kitchen)
 
       lifecycle(order).mark_ready!
@@ -221,28 +221,28 @@ RSpec.describe OrderLifecycle do
         .with(OrderChannel.stream_name(business.id), anything)
         .and_call_original
       expect(Turbo::StreamsChannel).to receive(:broadcast_remove_to)
-        .with(KitchenChannel.stream_name(business.id), anything)
+        .with(WorkshopChannel.stream_name(business.id), anything)
         .and_call_original
 
       lifecycle(order, owner).cancel!(force: true)
     end
 
-    it "appends a kitchen ticket when the order is paid" do
+    it "appends a workshop ticket when the order is paid" do
       order = build_order(:open, total: 30.0, subtotal: 30.0)
       payment = order.payments.build(method: "pix", amount: 30.0)
 
       expect(Turbo::StreamsChannel).to receive(:broadcast_append_to)
-        .with(KitchenChannel.stream_name(business.id), hash_including(target: "kitchen-queue-#{order.order_type}", partial: "kitchen/ticket"))
+        .with(WorkshopChannel.stream_name(business.id), hash_including(target: "workshop-queue-#{order.order_type}", partial: "workshop/ticket"))
         .and_call_original
 
       lifecycle(order).record_payment!(payment)
     end
 
-    it "replaces the kitchen ticket when cooking starts" do
+    it "replaces the workshop ticket when cooking starts" do
       order = build_order(:paid)
 
       expect(Turbo::StreamsChannel).to receive(:broadcast_replace_to)
-        .with(KitchenChannel.stream_name(business.id), hash_including(partial: "kitchen/ticket"))
+        .with(WorkshopChannel.stream_name(business.id), hash_including(partial: "workshop/ticket"))
         .and_call_original
 
       lifecycle(order).start_cooking!
@@ -252,36 +252,36 @@ RSpec.describe OrderLifecycle do
       order = build_order(:in_kitchen)
 
       expect(Turbo::StreamsChannel).to receive(:broadcast_remove_to)
-        .with(KitchenChannel.stream_name(business.id), anything)
+        .with(WorkshopChannel.stream_name(business.id), anything)
         .and_call_original
       expect(Turbo::StreamsChannel).to receive(:broadcast_prepend_to)
-        .with(KitchenChannel.stream_name(business.id), hash_including(target: "kitchen-completed", partial: "kitchen/completed_ticket"))
+        .with(WorkshopChannel.stream_name(business.id), hash_including(target: "workshop-completed", partial: "workshop/completed_ticket"))
         .and_call_original
 
       lifecycle(order).mark_ready!
     end
 
-    it "removes the kitchen ticket when a kitchen order is force-cancelled" do
+    it "removes the workshop ticket when a workshop order is force-cancelled" do
       order = payable_order(:in_kitchen, total: 10.0)
 
       expect(Turbo::StreamsChannel).to receive(:broadcast_remove_to)
         .with(OrderChannel.stream_name(business.id), anything)
         .and_call_original
       expect(Turbo::StreamsChannel).to receive(:broadcast_remove_to)
-        .with(KitchenChannel.stream_name(business.id), anything)
+        .with(WorkshopChannel.stream_name(business.id), anything)
         .and_call_original
 
       lifecycle(order, owner).cancel!(force: true)
     end
 
-    it "removes the kitchen ticket when a kitchen order is refunded" do
+    it "removes the workshop ticket when a workshop order is refunded" do
       order = payable_order(:paid, total: 10.0)
 
       expect(Turbo::StreamsChannel).to receive(:broadcast_remove_to)
         .with(OrderChannel.stream_name(business.id), anything)
         .and_call_original
       expect(Turbo::StreamsChannel).to receive(:broadcast_remove_to)
-        .with(KitchenChannel.stream_name(business.id), anything)
+        .with(WorkshopChannel.stream_name(business.id), anything)
         .and_call_original
 
       lifecycle(order, owner).refund!

@@ -51,7 +51,7 @@ RSpec.describe "API v1 Orders", type: :request do
       end
 
       response "422", "invalid order" do
-        let(:order) { { order_type: "delivery" } }
+        let(:order) { { order_type: "service_visit" } }
         run_test!
       end
     end
@@ -98,8 +98,8 @@ RSpec.describe "API v1 Orders", type: :request do
       end
 
       response "403", "forbidden for non-owner/cashier" do
-        let(:kitchen_user) { Tenancy.with_business(business) { create(:user, :kitchen, business: business) } }
-        let(:token) { api_token_for(kitchen_user, scope: "writer") }
+        let(:workshop_user) { Tenancy.with_business(business) { create(:user, :workshop, business: business) } }
+        let(:token) { api_token_for(workshop_user, scope: "writer") }
         run_test!
       end
 

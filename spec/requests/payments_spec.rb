@@ -4,7 +4,7 @@ RSpec.describe "Payments", type: :request do
   let(:business) { create(:business) }
   let(:owner) { staff(:owner) }
   let(:cashier) { staff(:cashier) }
-  let(:kitchen) { staff(:kitchen) }
+  let(:workshop) { staff(:workshop) }
 
   def staff(role)
     Tenancy.with_business(business) { create(:user, role, business: business) }
@@ -26,8 +26,8 @@ RSpec.describe "Payments", type: :request do
       end
     end
 
-    it "forbids kitchen staff from the payment form" do
-      login_as kitchen, scope: :user
+    it "forbids workshop staff from the payment form" do
+      login_as workshop, scope: :user
       get "/orders/#{open_order.id}/payments/new"
       expect(response).to have_http_status(:forbidden)
     end

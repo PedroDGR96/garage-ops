@@ -50,8 +50,8 @@ FactoryBot.define do
       payment_status { "refunded" }
     end
 
-    trait :delivery do
-      order_type { "delivery" }
+    trait :service_visit do
+      order_type { "service_visit" }
       delivery_fee { 5.0 }
     end
   end

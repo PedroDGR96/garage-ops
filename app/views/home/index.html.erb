@@ -38,10 +38,10 @@
     <dt class="text-sm text-slate-500">Ordens em serviço</dt>
     <dd class="text-xl font-bold"><%= @active_count %></dd>
   </div>
-  <% if current_user.kitchen? || current_user.owner? %>
+  <% if current_user.workshop? || current_user.owner? %>
     <div class="card p-4">
       <dt class="text-sm text-slate-500">Fila da oficina</dt>
-      <dd class="text-xl font-bold"><%= @kitchen_queue_count %></dd>
+      <dd class="text-xl font-bold"><%= @workshop_queue_count %></dd>
     </div>
   <% end %>
 </div>

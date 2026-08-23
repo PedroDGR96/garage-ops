@@ -41,7 +41,7 @@ RSpec.describe DeliveryAddress do
   end
 end
 
-RSpec.describe Delivery do
+RSpec.describe ServiceVisit do
   let(:business) { create(:business) }
 
   around do |example|
@@ -54,26 +54,26 @@ RSpec.describe Delivery do
 
   describe "statuses" do
     it "defaults to pending" do
-      delivery = within_tenant { build(:delivery, business: business) }
+      visit = within_tenant { build(:service_visit, business: business) }
 
-      expect(delivery).to be_pending
+      expect(visit).to be_pending
     end
 
-    it "exposes the delivery status enum" do
-      delivery = within_tenant { build(:delivery, business: business, status: "out_for_delivery") }
+    it "exposes the service visit status enum" do
+      visit = within_tenant { build(:service_visit, business: business, status: "in_service") }
 
-      expect(delivery).to be_out_for_delivery
+      expect(visit).to be_in_service
     end
   end
 
   describe "tenancy" do
     it "is scoped to the current business" do
       order = within_tenant { create(:order, business: business) }
-      delivery = within_tenant { create(:delivery, business: business, order: order) }
+      delivery = within_tenant { create(:service_visit, business: business, order: order) }
 
       other = create(:business)
-      Tenancy.with_business(other) { expect(Delivery.pluck(:id)).to be_empty }
-      Tenancy.with_business(business) { expect(Delivery.pluck(:id)).to eq([ delivery.id ]) }
+      Tenancy.with_business(other) { expect(ServiceVisit.pluck(:id)).to be_empty }
+      Tenancy.with_business(business) { expect(ServiceVisit.pluck(:id)).to eq([ delivery.id ]) }
     end
   end
 end

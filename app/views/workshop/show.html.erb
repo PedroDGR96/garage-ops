@@ -1,0 +1,50 @@
+<%= content_for :title, t("workshop.title") %>
+
+<%= turbo_stream_from WorkshopChannel.stream_name(Current.business.id) %>
+
+<% grouped = @orders.group_by(&:order_type) %>
+
+<div class="mx-auto max-w-6xl">
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <h1 class="text-2xl font-bold"><%= t("workshop.title") %></h1>
+    <button type="button"
+            data-controller="workshop-sound"
+            data-action="workshop-sound#toggle"
+            data-workshop-sound-enabled-value="false"
+            data-workshop-sound-on-label-value="<%= t("workshop.sound_on") %>"
+            data-workshop-sound-off-label-value="<%= t("workshop.sound_off") %>"
+            aria-pressed="false"
+            class="btn btn-secondary"
+            title="<%= t("workshop.sound_hint") %>">
+      <span data-workshop-sound-target="label"><%= t("workshop.sound_off") %></span>
+    </button>
+  </div>
+
+  <div class="grid gap-6 grid-cols-1 lg:grid-cols-3">
+    <% %w[local delivery pickup].each do |type| %>
+      <section class="mt-6">
+        <h2 class="text-lg font-semibold"><%= t("orders.order_types.#{type}") %></h2>
+        <div id="workshop-queue-<%= type %>" class="mt-3 space-y-3">
+          <% grouped.fetch(type, []).each do |order| %>
+            <%= render "ticket", order: order, can_start: policy(order).start_cooking?, can_mark_ready: policy(order).mark_ready? %>
+          <% end %>
+          <% if grouped.fetch(type, []).empty? %>
+            <p class="text-sm text-slate-500 dark:text-slate-400"><%= t("workshop.none_in_type") %></p>
+          <% end %>
+        </div>
+      </section>
+    <% end %>
+  </div>
+
+  <section class="mt-10">
+    <h2 class="text-lg font-semibold"><%= t("workshop.completed") %></h2>
+    <div id="workshop-completed" class="mt-3 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+      <% @completed.each do |order| %>
+        <%= render "completed_ticket", order: order %>
+      <% end %>
+      <% if @completed.empty? %>
+        <p class="text-sm text-slate-500 dark:text-slate-400"><%= t("workshop.none_completed") %></p>
+      <% end %>
+    </div>
+  </section>
+</div>

@@ -31,10 +31,10 @@
     <% end %>
 
     <div data-loading-target class="mt-6 space-y-8">
-      <% if @menu.empty? %>
+      <% if @catalog.empty? %>
         <p class="text-sm text-slate-500 dark:text-slate-400"><%= t("pos.no_products") %></p>
       <% else %>
-        <% @menu.each do |category, products| %>
+        <% @catalog.each do |category, products| %>
           <section aria-label="<%= category.name %>">
             <h2 class="flex items-baseline gap-2">
               <span class="text-lg font-semibold"><%= category.name %></span>

@@ -1,6 +1,6 @@
 require "rails_helper"
 
-RSpec.describe "Cashier delivery flow", type: :system do
+RSpec.describe "Cashier service visit flow", type: :system do
   let(:business) { create(:business) }
   let(:cashier) { Tenancy.with_business(business) { create(:user, :cashier, business: business) } }
 
@@ -14,7 +14,7 @@ RSpec.describe "Cashier delivery flow", type: :system do
     Tenancy.with_business(business, &block)
   end
 
-  it "switches to delivery, fills the address, confirms and shows the delivery info" do
+  it "selects external visit, fills the address, confirms and shows the visit info" do
     with_tenancy do
       category = create(:category, business: business)
       create(:product, business: business, category: category, name: "X-Burger", price: 20.0)
@@ -25,7 +25,7 @@ RSpec.describe "Cashier delivery flow", type: :system do
     click_button "Adicionar"
     expect(page).to have_content("X-Burger adicionado à ordem de serviço")
 
-    select "Entrega", from: "order_order_type"
+    select "Atendimento externo", from: "order_order_type"
     fill_in "order[delivery_address][street]", with: "Rua das Flores"
     fill_in "order[delivery_address][number]", with: "100"
     fill_in "order[delivery_address][neighborhood]", with: "Centro"
@@ -41,11 +41,11 @@ RSpec.describe "Cashier delivery flow", type: :system do
 
     with_tenancy do
       order = Order.last
-      expect(order).to be_delivery
+      expect(order).to be_service_visit
       expect(order.delivery_fee).to eq(8.0)
       expect(order.total).to eq(28.0)
       expect(order.delivery_address).to be_present
-      expect(order.delivery).to be_pending
+      expect(order.service_visit).to be_pending
     end
 
     expect(page).to have_content("Rua das Flores")

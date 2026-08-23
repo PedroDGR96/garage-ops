@@ -16,11 +16,11 @@ class ApplicationPolicy
     user.cashier?
   end
 
-  def kitchen?
-    user.kitchen?
+  def workshop?
+    user.workshop?
   end
 
   def staff?
-    owner? || cashier? || kitchen?
+    owner? || cashier? || workshop?
   end
 end

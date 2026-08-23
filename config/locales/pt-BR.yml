@@ -29,8 +29,8 @@ pt-BR:
         state: "UF"
         zip: "CEP"
         reference: "Referência"
-      delivery:
-        courier_name: "Entregador"
+      service_visit:
+        courier_name: "Técnico"
         status: "Status"
       payment:
         amount: "Valor"
@@ -132,7 +132,7 @@ pt-BR:
   roles:
     owner: "proprietário"
     cashier: "caixa"
-    kitchen: "mecânico"
+    workshop: "mecânico"
 
   layouts:
     sign_out: "Sair"
@@ -144,12 +144,12 @@ pt-BR:
       cash_register: "Caixa"
       daily_report: "Relatório"
       customers: "Clientes"
-      menu: "Catálogo"
+      catalog: "Catálogo"
       staff: "Equipe"
       settings: "Configurações"
       pos: "OS"
       orders: "Ordens de Serviço"
-      kitchen: "Oficina"
+      workshop: "Oficina"
 
   home:
     title: "Bem-vindo, %{name}"
@@ -288,7 +288,7 @@ pt-BR:
     updated: "Extra %{name} atualizado."
     discarded: "Extra %{name} arquivado."
 
-  menu:
+  catalog:
     title: "Catálogo"
     search_placeholder: "Buscar peças…"
     search_hint: "Pressione “/” para buscar"
@@ -324,7 +324,7 @@ pt-BR:
     delivery_fee: "Taxa de entrega"
     total: "Total"
     balance_due: "Saldo a pagar"
-    delivery: "Entrega"
+    service_visit: "Atendimento externo"
     already_paid: "Pago"
     order_type: "Tipo"
     status: "Status"
@@ -375,12 +375,12 @@ pt-BR:
       done: "Pronto"
     order_types:
       local: "Local"
-      delivery: "Entrega"
+      service_visit: "Atendimento externo"
       pickup: "Retirada"
-    delivery_statuses:
+    service_visit_statuses:
       pending: "Pendente"
-      out_for_delivery: "Em entrega"
-      delivered: "Entregue"
+      in_service: "Em serviço"
+      done: "Concluído"
     payment_methods:
       cash: "Dinheiro"
       pix: "Pix"
@@ -513,7 +513,7 @@ pt-BR:
     errors:
       already_closed: "Este turno já foi fechado."
 
-  kitchen:
+  workshop:
     title: "Oficina"
     start: "Iniciar serviço"
     ready_btn: "Marcar como pronto"

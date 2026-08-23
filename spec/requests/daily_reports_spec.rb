@@ -34,8 +34,8 @@ RSpec.describe "Daily Reports", type: :request do
       expect(response).to have_http_status(:forbidden)
     end
 
-    it "forbids kitchen from viewing the daily report" do
-      login(:kitchen)
+    it "forbids workshop from viewing the daily report" do
+      login(:workshop)
 
       get daily_report_path
 

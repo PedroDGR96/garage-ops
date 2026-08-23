@@ -23,8 +23,8 @@ FactoryBot.define do
       role { "cashier" }
     end
 
-    trait :kitchen do
-      role { "kitchen" }
+    trait :workshop do
+      role { "workshop" }
     end
   end
 end

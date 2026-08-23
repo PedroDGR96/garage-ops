@@ -22,7 +22,7 @@ RSpec.describe Order do
   end
 
   describe "statuses" do
-    it "defaults to draft with pending payment and kitchen statuses" do
+    it "defaults to draft with pending payment and workshop statuses" do
       order = within_tenant { create(:order, business: business) }
 
       expect(order).to be_draft
@@ -159,9 +159,9 @@ RSpec.describe Order do
     end
   end
 
-  describe "delivery" do
+  describe "service_visit" do
     it "requires a delivery address when order_type is delivery" do
-      order = within_tenant { build(:order, :delivery, business: business, total: 5.0, subtotal: 0.0) }
+      order = within_tenant { build(:order, :service_visit, business: business, total: 5.0, subtotal: 0.0) }
 
       expect(order).not_to be_valid
       expect(order.errors[:delivery_address]).to be_present
@@ -169,7 +169,7 @@ RSpec.describe Order do
 
     it "is valid for delivery with an address" do
       order = within_tenant do
-        build(:order, :delivery, business: business, total: 5.0, subtotal: 0.0).tap do |o|
+        build(:order, :service_visit, business: business, total: 5.0, subtotal: 0.0).tap do |o|
           o.build_delivery_address(street: "Rua X", city: "São Paulo", state: "SP")
         end
       end
@@ -185,7 +185,7 @@ RSpec.describe Order do
 
     it "rejects a total inconsistent with subtotal plus tax plus delivery_fee" do
       order = within_tenant do
-        build(:order, :delivery, business: business, subtotal: 10.0, tax: 2.0, delivery_fee: 5.0, total: 20.0).tap do |o|
+        build(:order, :service_visit, business: business, subtotal: 10.0, tax: 2.0, delivery_fee: 5.0, total: 20.0).tap do |o|
           o.build_delivery_address(street: "Rua X", city: "São Paulo", state: "SP")
         end
       end
@@ -196,7 +196,7 @@ RSpec.describe Order do
 
     it "accepts a total consistent with subtotal plus tax plus delivery_fee" do
       order = within_tenant do
-        build(:order, :delivery, business: business, subtotal: 10.0, tax: 2.0, delivery_fee: 5.0, total: 17.0).tap do |o|
+        build(:order, :service_visit, business: business, subtotal: 10.0, tax: 2.0, delivery_fee: 5.0, total: 17.0).tap do |o|
           o.build_delivery_address(street: "Rua X", city: "São Paulo", state: "SP")
         end
       end

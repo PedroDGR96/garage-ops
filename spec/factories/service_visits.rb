@@ -1,5 +1,5 @@
 FactoryBot.define do
-  factory :delivery do
+  factory :service_visit do
     association :business
     association :order
     status { "pending" }

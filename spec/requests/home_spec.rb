@@ -9,7 +9,7 @@ RSpec.describe "Home dashboard", type: :request do
 
   let(:owner) { staff(:owner) }
   let(:cashier) { staff(:cashier) }
-  let(:kitchen) { staff(:kitchen) }
+  let(:workshop) { staff(:workshop) }
 
   def create_paid_order(total:)
     Tenancy.with_business(business) do
@@ -23,7 +23,7 @@ RSpec.describe "Home dashboard", type: :request do
     it "shows today's stats to every staff role" do
       create_paid_order(total: 30.0)
 
-      [ owner, cashier, kitchen ].each do |user|
+      [ owner, cashier, workshop ].each do |user|
         login_as user, scope: :user
         get "/"
         expect(response).to have_http_status(:ok)
@@ -47,10 +47,10 @@ RSpec.describe "Home dashboard", type: :request do
       expect(response.body).to match(%r{Ordens de hoje</dt>\s*<dd class="text-xl font-bold">2</dd>})
     end
 
-    it "shows the kitchen queue to kitchen staff" do
+    it "shows the workshop queue to workshop staff" do
       create_paid_order(total: 30.0)
 
-      login_as kitchen, scope: :user
+      login_as workshop, scope: :user
       get "/"
 
       expect(response.body).to include("Fila da oficina")

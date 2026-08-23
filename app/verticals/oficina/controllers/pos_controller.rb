@@ -4,7 +4,7 @@ class PosController < AuthenticatedController
   def show
     authorize @draft_order, :create?
     @query = params[:query].to_s.strip
-    @menu = MenuQuery.call(business: Current.business, query: @query, eager_load: false)
+    @catalog = CatalogQuery.call(business: Current.business, query: @query, eager_load: false)
     @open_shift = CashRegister.open.find_by(user: current_user) if current_user.cashier? || current_user.owner?
   end
 
@@ -64,7 +64,7 @@ class PosController < AuthenticatedController
     OrderCart.set_order_type(@draft_order, order_type, delivery_address_attributes: delivery_address_params)
 
     OrderLifecycle.new(@draft_order, current_user).confirm!
-    @draft_order.create_delivery! if @draft_order.delivery?
+    @draft_order.create_service_visit! if @draft_order.service_visit?
     redirect_to new_order_payment_path(@draft_order), notice: t("orders.confirmed")
   rescue OrderCart::CartClosedError => e
     redirect_to pos_path, alert: e.message

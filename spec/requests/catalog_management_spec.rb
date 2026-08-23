@@ -1,6 +1,6 @@
 require "rails_helper"
 
-RSpec.describe "Menu management (owner)", type: :request do
+RSpec.describe "Catalog management (owner)", type: :request do
   let(:business) { create(:business) }
   let(:owner) { Tenancy.with_business(business) { create(:user, :owner, business: business) } }
 
@@ -212,8 +212,8 @@ RSpec.describe "Menu management (owner)", type: :request do
     let(:category) { with_tenancy { create(:category, business: business) } }
     let(:product) { with_tenancy { create(:product, business: business, category: category) } }
 
-    %w[cashier kitchen].each do |role|
-      it "forbids #{role} from editing the menu" do
+    %w[cashier workshop].each do |role|
+      it "forbids #{role} from editing the catalog" do
         staff = with_tenancy { create(:user, role.to_sym, business: business) }
         login_as staff, scope: :user
 
@@ -226,7 +226,7 @@ RSpec.describe "Menu management (owner)", type: :request do
       end
     end
 
-    it "forbids guests from accessing menu management" do
+    it "forbids guests from accessing catalog management" do
       logout
       get "/categories"
       expect(response).to have_http_status(:redirect)
