@@ -3,7 +3,7 @@ FactoryBot.define do
     business
     association :checklist, factory: :checklist
     category { "Test Category" }
-    name { "Test Item" }
+    sequence(:name) { |n| "Test Item #{n}" }
     checked { false }
     notes { nil }
     position { 0 }
