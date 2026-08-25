@@ -43,10 +43,10 @@ RSpec.describe ChecklistItem do
         checklist = create(:checklist, order: order, business: business, kind: "intake")
         item1 = create(:checklist_item, checklist: checklist, business: business, category: "A", position: 1)
         item2 = create(:checklist_item, checklist: checklist, business: business, category: "B", position: 2)
-        [item1, item2]
+        [ item1, item2 ]
       end
 
-      expect(ChecklistItem.by_category("A")).to eq([items[0]])
+      expect(ChecklistItem.by_category("A")).to eq([ items[0] ])
     end
 
     it "filters checked/unchecked" do
@@ -55,11 +55,11 @@ RSpec.describe ChecklistItem do
         checklist = create(:checklist, order: order, business: business, kind: "intake")
         checked = create(:checklist_item, checklist: checklist, business: business, checked: true)
         unchecked = create(:checklist_item, checklist: checklist, business: business, checked: false)
-        [checked, unchecked]
+        [ checked, unchecked ]
       end
 
-      expect(ChecklistItem.checked).to eq([items[0]])
-      expect(ChecklistItem.unchecked).to eq([items[1]])
+      expect(ChecklistItem.checked).to eq([ items[0] ])
+      expect(ChecklistItem.unchecked).to eq([ items[1] ])
     end
   end
 end

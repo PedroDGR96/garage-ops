@@ -88,6 +88,7 @@
   <aside class="lg:sticky lg:top-16 lg:self-start">
     <div class="card space-y-3 p-4">
       <h2 class="text-lg font-semibold"><%= t("orders.actions") %></h2>
+      <%= link_to t("checklists.title"), order_checklist_path(@order), class: "btn btn-secondary w-full" %>
       <% if @order.pending_payment? && policy(@order).pay? %>
         <%= link_to t("orders.collect_payment"), new_order_payment_path(@order), class: "btn btn-primary w-full" %>
       <% end %>

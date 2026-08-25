@@ -46,9 +46,9 @@ RSpec.describe Checklist do
       end
 
       grouped = checklist.items_by_category
-      expect(grouped.keys).to eq(["A", "B"])
-      expect(grouped["A"].map(&:name)).to eq(["Item 2", "Item 1"])
-      expect(grouped["B"].map(&:name)).to eq(["Item 3"])
+      expect(grouped.keys).to eq([ "A", "B" ])
+      expect(grouped["A"].map(&:name)).to eq([ "Item 2", "Item 1" ])
+      expect(grouped["B"].map(&:name)).to eq([ "Item 3" ])
     end
   end
 

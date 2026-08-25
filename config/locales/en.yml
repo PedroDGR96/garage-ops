@@ -40,6 +40,7 @@ en:
         notes: "Notes"
 
   orders:
+    title: "Service Orders"
     customer: "Customer"
 
   pos:

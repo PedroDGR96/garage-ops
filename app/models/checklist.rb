@@ -15,6 +15,30 @@ class Checklist < ApplicationRecord
     checklist_items.where(checked: false).none?
   end
 
+  def ensure_items!
+    return if checklist_items.any?
+
+    order = Order.find(order_id)
+    category_groups = case kind
+    when "intake" then order.send(:intake_checklist_items)
+    when "pre_delivery" then order.send(:pre_delivery_checklist_items)
+    else return
+    end
+
+    position = 1
+    category_groups.each do |category, items|
+      items.each do |name|
+        checklist_items.create!(
+          category: category,
+          name: name,
+          position: position,
+          business: business
+        )
+        position += 1
+      end
+    end
+  end
+
   def items_by_category
     checklist_items.order(:position).group_by(&:category)
   end

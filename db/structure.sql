@@ -261,6 +261,43 @@ ALTER TABLE ONLY public.categories FORCE ROW LEVEL SECURITY;
 
 
 --
+-- Name: checklist_items; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.checklist_items (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    business_id uuid NOT NULL,
+    checklist_id uuid NOT NULL,
+    category character varying NOT NULL,
+    name character varying NOT NULL,
+    checked boolean DEFAULT false NOT NULL,
+    notes text,
+    "position" integer DEFAULT 0 NOT NULL,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
+);
+
+ALTER TABLE ONLY public.checklist_items FORCE ROW LEVEL SECURITY;
+
+
+--
+-- Name: checklists; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.checklists (
+    id uuid DEFAULT gen_random_uuid() NOT NULL,
+    business_id uuid NOT NULL,
+    order_id uuid NOT NULL,
+    kind character varying DEFAULT 'intake'::character varying NOT NULL,
+    completed boolean DEFAULT false NOT NULL,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
+);
+
+ALTER TABLE ONLY public.checklists FORCE ROW LEVEL SECURITY;
+
+
+--
 -- Name: customers; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -688,6 +725,22 @@ ALTER TABLE ONLY public.categories
 
 
 --
+-- Name: checklist_items checklist_items_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.checklist_items
+    ADD CONSTRAINT checklist_items_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: checklists checklists_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.checklists
+    ADD CONSTRAINT checklists_pkey PRIMARY KEY (id);
+
+
+--
 -- Name: customers customers_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -974,6 +1027,48 @@ CREATE UNIQUE INDEX index_categories_on_business_id_and_name ON public.categorie
 --
 
 CREATE INDEX index_categories_on_business_id_and_position ON public.categories USING btree (business_id, "position");
+
+
+--
+-- Name: index_checklist_items_on_business_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_checklist_items_on_business_id ON public.checklist_items USING btree (business_id);
+
+
+--
+-- Name: index_checklist_items_on_business_id_and_checklist_id_and_name; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_checklist_items_on_business_id_and_checklist_id_and_name ON public.checklist_items USING btree (business_id, checklist_id, name);
+
+
+--
+-- Name: index_checklist_items_on_checklist_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_checklist_items_on_checklist_id ON public.checklist_items USING btree (checklist_id);
+
+
+--
+-- Name: index_checklists_on_business_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_checklists_on_business_id ON public.checklists USING btree (business_id);
+
+
+--
+-- Name: index_checklists_on_business_id_and_order_id_and_kind; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_checklists_on_business_id_and_order_id_and_kind ON public.checklists USING btree (business_id, order_id, kind);
+
+
+--
+-- Name: index_checklists_on_order_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_checklists_on_order_id ON public.checklists USING btree (order_id);
 
 
 --
@@ -1369,6 +1464,20 @@ CREATE TRIGGER categories_set_business_id BEFORE INSERT ON public.categories FOR
 
 
 --
+-- Name: checklist_items checklist_items_set_business_id; Type: TRIGGER; Schema: public; Owner: -
+--
+
+CREATE TRIGGER checklist_items_set_business_id BEFORE INSERT ON public.checklist_items FOR EACH ROW EXECUTE FUNCTION public.assign_business_id_from_guc();
+
+
+--
+-- Name: checklists checklists_set_business_id; Type: TRIGGER; Schema: public; Owner: -
+--
+
+CREATE TRIGGER checklists_set_business_id BEFORE INSERT ON public.checklists FOR EACH ROW EXECUTE FUNCTION public.assign_business_id_from_guc();
+
+
+--
 -- Name: customers customers_set_business_id; Type: TRIGGER; Schema: public; Owner: -
 --
 
@@ -1460,6 +1569,22 @@ CREATE TRIGGER products_set_business_id BEFORE INSERT ON public.products FOR EAC
 
 
 --
+-- Name: checklist_items fk_rails_05d22cba7e; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.checklist_items
+    ADD CONSTRAINT fk_rails_05d22cba7e FOREIGN KEY (business_id) REFERENCES public.businesses(id);
+
+
+--
+-- Name: checklists fk_rails_095735cdf5; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.checklists
+    ADD CONSTRAINT fk_rails_095735cdf5 FOREIGN KEY (business_id) REFERENCES public.businesses(id);
+
+
+--
 -- Name: orders fk_rails_105a300374; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -1513,6 +1638,14 @@ ALTER TABLE ONLY public.order_events
 
 ALTER TABLE ONLY public.cash_movements
     ADD CONSTRAINT fk_rails_3244ed8937 FOREIGN KEY (order_id) REFERENCES public.orders(id);
+
+
+--
+-- Name: checklist_items fk_rails_3605ca8e4d; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.checklist_items
+    ADD CONSTRAINT fk_rails_3605ca8e4d FOREIGN KEY (checklist_id) REFERENCES public.checklists(id);
 
 
 --
@@ -1633,6 +1766,14 @@ ALTER TABLE ONLY public.categories
 
 ALTER TABLE ONLY public.cash_registers
     ADD CONSTRAINT fk_rails_7b6b1f3b1f FOREIGN KEY (user_id) REFERENCES public.users(id);
+
+
+--
+-- Name: checklists fk_rails_908df9d863; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.checklists
+    ADD CONSTRAINT fk_rails_908df9d863 FOREIGN KEY (order_id) REFERENCES public.orders(id);
 
 
 --
@@ -1836,6 +1977,18 @@ ALTER TABLE public.cash_registers ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.categories ENABLE ROW LEVEL SECURITY;
 
 --
+-- Name: checklist_items; Type: ROW SECURITY; Schema: public; Owner: -
+--
+
+ALTER TABLE public.checklist_items ENABLE ROW LEVEL SECURITY;
+
+--
+-- Name: checklists; Type: ROW SECURITY; Schema: public; Owner: -
+--
+
+ALTER TABLE public.checklists ENABLE ROW LEVEL SECURITY;
+
+--
 -- Name: customers; Type: ROW SECURITY; Schema: public; Owner: -
 --
 
@@ -1942,6 +2095,20 @@ CREATE POLICY tenant_isolation ON public.categories USING ((business_id = (curre
 
 
 --
+-- Name: checklist_items tenant_isolation; Type: POLICY; Schema: public; Owner: -
+--
+
+CREATE POLICY tenant_isolation ON public.checklist_items USING ((business_id = (current_setting('app.business_id'::text))::uuid)) WITH CHECK ((business_id = (current_setting('app.business_id'::text))::uuid));
+
+
+--
+-- Name: checklists tenant_isolation; Type: POLICY; Schema: public; Owner: -
+--
+
+CREATE POLICY tenant_isolation ON public.checklists USING ((business_id = (current_setting('app.business_id'::text))::uuid)) WITH CHECK ((business_id = (current_setting('app.business_id'::text))::uuid));
+
+
+--
 -- Name: customers tenant_isolation; Type: POLICY; Schema: public; Owner: -
 --
 
@@ -2039,6 +2206,7 @@ CREATE POLICY tenant_isolation ON public.products USING ((business_id = (current
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20260825100000'),
 ('20260823091000'),
 ('20260823090000'),
 ('20260819201103'),
