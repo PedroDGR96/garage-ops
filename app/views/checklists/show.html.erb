@@ -1,0 +1,52 @@
+<div class="mx-auto max-w-2xl">
+  <p><%= link_to "← #{t('orders.title')} ##{@order.id.to_s.first(8)}", order_path(@order), class: "text-sm text-brand-600 dark:text-brand-400" %></p>
+  <h1 class="mt-2 text-2xl font-bold"><%= t("checklists.title") %></h1>
+
+  <% [{ label: t("checklists.intake"), checklist: @intake },
+      { label: t("checklists.pre_delivery"), checklist: @pre_delivery }].each do |section| %>
+    <section class="card mt-6 p-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-semibold"><%= section[:label] %></h2>
+        <div class="flex items-center gap-2">
+          <span class="text-sm text-slate-500"><%= section[:checklist].completion_percentage %>%</span>
+          <% if section[:checklist].completed? %>
+            <span class="rounded-full bg-green-100 px-3 py-1 text-xs font-medium text-green-800 dark:bg-green-900 dark:text-green-200"><%= t("checklists.completed") %></span>
+          <% end %>
+        </div>
+      </div>
+
+      <%= form_with url: order_checklist_path(@order), method: :patch, local: true do |f| %>
+        <%= hidden_field_tag :checklist_id, section[:checklist].id %>
+
+        <% section[:checklist].items_by_category.each do |category, items| %>
+          <div class="mt-4">
+            <h3 class="text-sm font-medium text-slate-600 dark:text-slate-400 mb-2"><%= category %></h3>
+            <ul class="divide-y divide-slate-200 dark:divide-slate-800 rounded-lg border border-slate-200 dark:border-slate-700">
+              <% items.each do |item| %>
+                <li class="flex items-start gap-3 py-3 px-3">
+                  <%= f.fields_for "items[]", item do |ff| %>
+                    <%= ff.hidden_field :id %>
+                    <div class="flex items-center gap-3">
+                      <%= ff.check_box :checked,
+                            { checked: item.checked, class: "mt-0.5 h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500" },
+                            "1", "0" %>
+                      <div class="flex-1">
+                        <span class="<%= 'line-through text-slate-400' if item.checked %>"><%= item.name %></span>
+                        <%= ff.text_area :notes, rows: 1, placeholder: t("checklists.note_placeholder"),
+                              class: "mt-1 w-full rounded border border-slate-300 bg-slate-50 px-2 py-1 text-xs dark:border-slate-700 dark:bg-slate-900" %>
+                      </div>
+                    </div>
+                  <% end %>
+                </li>
+              <% end %>
+            </ul>
+          </div>
+        <% end %>
+
+        <div class="mt-4">
+          <%= f.submit t("checklists.save"), class: "btn btn-primary" %>
+        </div>
+      <% end %>
+    </section>
+  <% end %>
+</div>

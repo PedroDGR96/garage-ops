@@ -28,6 +28,7 @@ class Order < ApplicationRecord
   has_many :order_events, dependent: :restrict_with_exception
   has_one :delivery_address, dependent: :restrict_with_exception, validate: true
   has_one :service_visit, dependent: :restrict_with_exception
+  has_many :checklists, dependent: :restrict_with_exception
 
   validates :subtotal, :tax, :total, :delivery_fee, numericality: { greater_than_or_equal_to: 0 }
   validate :totals_consistent
@@ -88,6 +89,115 @@ class Order < ApplicationRecord
     end.round(2)
 
     update_columns(subtotal: new_subtotal, total: (new_subtotal + tax + delivery_fee).round(2))
+  end
+
+  # --- Checklists (researched defaults from Wüst, Doutor-IE, Simplo, Garage360) ---
+
+  def ensure_checklists!
+    ensure_checklist!(:intake, intake_checklist_items)
+    ensure_checklist!(:pre_delivery, pre_delivery_checklist_items)
+  end
+
+  def ensure_checklist!(kind, category_groups)
+    return if checklists.exists?(kind: kind)
+
+    cl = checklists.create!(kind: kind)
+    position = 1
+    category_groups.each do |category, items|
+      items.each do |name|
+        cl.checklist_items.create!(
+          category: category,
+          name: name,
+          position: position
+        )
+        position += 1
+      end
+    end
+  end
+
+  def intake_checklist_items
+    {
+      "Identificação" => [
+        "Placa do veículo",
+        "Chassi (VIN)",
+        "Quilometragem",
+        "Nível do combustível",
+        "Cor do veículo"
+      ],
+      "Vistoria Externa" => [
+        "Latárias e batidas",
+        "Luzes e faróis",
+        "Vidros e retrovisores",
+        "Pneus e rodas"
+      ],
+      "Vistoria Interna" => [
+        "Banco de rodas, macaco e triângulo",
+        "Alarme e trava",
+        "Rádio e antena",
+        "Itens pessoais do cliente"
+      ],
+      "Painel e Sistemas" => [
+        "Mensagens no painel",
+        "Ar-condicionado",
+        "Funcionamento da transmissão",
+        "Funcionamento da suspensão",
+        "Funcionamento dos freios"
+      ],
+      "Sintomas Relatados" => [
+        "Reclamação do cliente (em próprias palavras)",
+        "Quando ocorre (frequência/condições)"
+      ],
+      "Autorização" => [
+        "Valor de diagnóstico aprovado",
+        "Previsão de conclusão",
+        "Forma de pagamento"
+      ]
+    }
+  end
+
+  def pre_delivery_checklist_items
+    {
+      "Serviço Executado" => [
+        "Serviços solicitados concluídos",
+        "Peças substituídas presentes"
+      ],
+      "Teste de Estrada" => [
+        "Funcionamento do motor",
+        "Funcionamento da transmissão",
+        "Freio sem ruídos",
+        "Suspensão sem ruídos",
+        "Sem vibrações anormais"
+      ],
+      "Fluidos e Motor" => [
+        "Nível do óleo",
+        "Nível do refrigerante",
+        "Nível do fluido de freio",
+        "Sem vazamentos visíveis"
+      ],
+      "Pneus e Freios" => [
+        "Pressão dos pneus",
+        "Desgaste dos pneus",
+        "Funcionamento do freio de estacionamento"
+      ],
+      "Exterior" => [
+        "Lavagem do veículo",
+        "Sem danos novos",
+        "Faróis e luzes funcionando",
+        "Retrovisores ajustados"
+      ],
+      "Interior" => [
+        "Limpeza interna",
+        "Banco de rodas, macaco e triângulo",
+        "Itens pessoais do cliente",
+        "Rádio e antena funcionando",
+        "Alarme e trava funcionando"
+      ],
+      "Documentação" => [
+        "NF-e ou cupom emitido",
+        "Antigos devolvidos ao cliente",
+        "Garantia documentada"
+      ]
+    }
   end
 
   private

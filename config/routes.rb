@@ -23,6 +23,7 @@ Rails.application.routes.draw do
     post :cancel, on: :member
     post :force_cancel, on: :member
     post :refund, on: :member
+    resource :checklist, only: %i[show update]
     resources :payments, only: %i[new create]
   end
 

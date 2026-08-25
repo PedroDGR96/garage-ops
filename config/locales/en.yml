@@ -56,6 +56,15 @@ en:
     customer_attached: "Customer %{name} attached to the order."
     customer_created: "Customer %{name} created and attached to the order."
 
+  checklists:
+    title: "Order Checklists"
+    intake: "Intake Checklist"
+    pre_delivery: "Pre-Delivery Checklist"
+    completed: "Completed"
+    save: "Save checklist"
+    note_placeholder: "Note..."
+    updated: "Checklist updated."
+
   customers:
     index:
       title: "Customers"

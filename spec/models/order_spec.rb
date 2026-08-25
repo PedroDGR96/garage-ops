@@ -236,4 +236,38 @@ RSpec.describe Order do
       expect(order.total).to eq(13.0)
     end
   end
+
+  describe "checklists" do
+    it "creates intake and pre_delivery checklists with categorized items" do
+      order = within_tenant { create(:order, business: business) }
+
+      order.ensure_checklists!
+
+      expect(order.checklists.count).to eq(2)
+
+      intake = order.checklists.find_by!(kind: "intake")
+      expect(intake.checklist_items.count).to be >= 20
+      expect(intake.checklist_items.pluck(:category).uniq).to include(
+        "Identificação", "Vistoria Externa", "Vistoria Interna",
+        "Painel e Sistemas", "Sintomas Relatados", "Autorização"
+      )
+
+      pre_delivery = order.checklists.find_by!(kind: "pre_delivery")
+      expect(pre_delivery.checklist_items.count).to be >= 20
+      expect(pre_delivery.checklist_items.pluck(:category).uniq).to include(
+        "Serviço Executado", "Teste de Estrada", "Fluidos e Motor",
+        "Pneus e Freios", "Exterior", "Interior", "Documentação"
+      )
+    end
+
+    it "does not duplicate checklists on repeated calls" do
+      order = within_tenant { create(:order, business: business) }
+
+      order.ensure_checklists!
+      order.ensure_checklists!
+
+      expect(order.checklists.where(kind: "intake").count).to eq(1)
+      expect(order.checklists.where(kind: "pre_delivery").count).to eq(1)
+    end
+  end
 end

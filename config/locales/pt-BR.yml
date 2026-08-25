@@ -530,6 +530,15 @@ pt-BR:
     sound_on: "Som ligado"
     sound_off: "Som desligado"
     sound_hint: "Ative o som para receber um alerta quando novos ordem de serviços chegarem."
+  checklists:
+    title: "Checklists da Ordem de Serviço"
+    intake: "Checklist de Recepção"
+    pre_delivery: "Checklist de Entrega"
+    completed: "Concluído"
+    save: "Salvar checklist"
+    note_placeholder: "Observação..."
+    updated: "Checklist atualizado."
+
   daily_reports:
     title: "Relatório diário"
     date: "Data"
