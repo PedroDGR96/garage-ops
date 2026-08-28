@@ -15,6 +15,10 @@ class Business < ApplicationRecord
   has_many :deliveries, dependent: :restrict_with_exception
   has_many :integration_settings, dependent: :restrict_with_exception
 
+  has_many :consent_records, dependent: :restrict_with_exception
+  has_many :data_subject_requests, dependent: :restrict_with_exception
+  has_many :privacy_incidents, dependent: :restrict_with_exception
+
   validates :name, :currency, :timezone, presence: true
   validates :delivery_fee, numericality: { greater_than_or_equal_to: 0 }, allow_nil: true
 end
