@@ -49,7 +49,7 @@ module Api
       end
 
       def order_attributes
-        attrs = params.require(:order).permit(:order_type, :notes, :customer_id, :user_id, :subtotal, :tax, :delivery_fee, :total)
+        attrs = params.require(:order).permit(:order_type, :notes, :customer_id, :user_id, :subtotal, :tax, :delivery_fee, :total, :amount)
         attrs[:subtotal] ||= 0
         attrs[:tax] ||= 0
         attrs[:delivery_fee] ||= 0
