@@ -64,7 +64,7 @@ RSpec.describe "Payments", type: :request do
 
       post "/orders/#{order.id}/payments", params: { payment: { method: "card", amount: 999.0 } }
 
-      expect(response).to have_http_status(:unprocessable_entity)
+      expect(response).to have_http_status(:unprocessable_content)
       expect(Tenancy.with_business(business) { order.reload }).to be_open
     end
 
@@ -73,7 +73,7 @@ RSpec.describe "Payments", type: :request do
 
       post "/orders/#{order.id}/payments", params: { payment: { method: "card", amount: "" } }
 
-      expect(response).to have_http_status(:unprocessable_entity)
+      expect(response).to have_http_status(:unprocessable_content)
       expect(Tenancy.with_business(business) { order.payments.empty? }).to be(true)
     end
   end

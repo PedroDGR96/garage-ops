@@ -92,7 +92,7 @@ RSpec.describe "Data Subject Requests", type: :request do
       post data_subject_requests_path,
            params: { data_subject_request: { data_subject_email: "", request_type: nil } }
 
-      expect(response).to have_http_status(:unprocessable_entity)
+      expect(response).to have_http_status(:unprocessable_content)
     end
   end
 

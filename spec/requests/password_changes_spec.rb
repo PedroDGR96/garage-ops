@@ -35,7 +35,7 @@ RSpec.describe "Password changes", type: :request do
       it "re-renders the form unprocessable and changes nothing" do
         patch password_change_path, params: { user: { password: "NewSecret1!", password_confirmation: "Different1!" } }
 
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
         expect(user.reload.valid_password?("CurrentPass1!")).to be(true)
         expect(user.force_password_change).to be(true)
       end

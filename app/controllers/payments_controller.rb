@@ -18,7 +18,7 @@ class PaymentsController < AuthenticatedController
     end
   rescue ActiveRecord::RecordInvalid => e
     @payment = e.record
-    render :new, status: :unprocessable_entity
+    render :new, status: :unprocessable_content
   end
 
   private
