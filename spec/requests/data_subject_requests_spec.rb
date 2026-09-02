@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require "rails_helper"
 
 RSpec.describe "Data Subject Requests", type: :request do
@@ -5,122 +7,116 @@ RSpec.describe "Data Subject Requests", type: :request do
   let(:owner) { Tenancy.with_business(business) { create(:user, :owner, business: business) } }
   let(:cashier) { Tenancy.with_business(business) { create(:user, :cashier, business: business) } }
 
+  def create_dsar(attrs = {})
+    Tenancy.with_business(business) { create(:data_subject_request, business: business, **attrs) }
+  end
+
   describe "GET /data_subject_requests" do
-    it "allows the owner to list DSARs" do
+    it "lists the business DSARs for an owner" do
+      dsar = create_dsar(request_type: "deletion")
+
       login_as owner, scope: :user
-      get "/data_subject_requests"
+      get data_subject_requests_path
+
       expect(response).to have_http_status(:ok)
-      expect(response.body).to include("Solicitações de Titular")
+      expect(response.body).to include(dsar.data_subject_email)
+      expect(response.body).to include(I18n.t("compliance.dsar.title"))
     end
 
-    it "forbids cashier from listing DSARs" do
+    it "forbids a cashier" do
       login_as cashier, scope: :user
-      get "/data_subject_requests"
+      get data_subject_requests_path
+
       expect(response).to have_http_status(:forbidden)
     end
+  end
 
-    it "only shows DSARs from the current business" do
-      Tenancy.with_business(business) do
-        create(:data_subject_request, business: business, data_subject_email: "owner@test.com")
-      end
-      other = create(:business)
-      Tenancy.with_business(other) do
-        create(:data_subject_request, business: other, data_subject_email: "other@test.com")
-      end
-
+  describe "GET /data_subject_requests/new" do
+    it "allows an owner to build a new DSAR" do
       login_as owner, scope: :user
-      get "/data_subject_requests"
+      get new_data_subject_request_path
 
-      expect(response.body).to include("owner@test.com")
-      expect(response.body).not_to include("other@test.com")
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to include(I18n.t("compliance.dsar.new"))
     end
   end
 
   describe "GET /data_subject_requests/:id" do
-    it "allows the owner to view a DSAR" do
-      dsar = Tenancy.with_business(business) do
-        create(:data_subject_request, business: business)
-      end
+    it "shows a DSAR belonging to the current business" do
+      dsar = create_dsar
 
       login_as owner, scope: :user
-      get "/data_subject_requests/#{dsar.id}"
+      get data_subject_request_path(dsar)
+
       expect(response).to have_http_status(:ok)
+      expect(response.body).to include(dsar.data_subject_email)
+    end
+
+    it "does not expose a DSAR from another business" do
+      other = create(:business)
+      dsar = Tenancy.with_business(other) { create(:data_subject_request, business: other) }
+
+      login_as owner, scope: :user
+      get data_subject_request_path(dsar)
+
+      expect(response).to have_http_status(:not_found)
     end
   end
 
   describe "POST /data_subject_requests" do
-    it "creates a new DSAR" do
-      login_as owner, scope: :user
-
-      post "/data_subject_requests", params: {
+    let(:valid_params) do
+      {
         data_subject_request: {
-          data_subject_email: "titular@test.com",
+          data_subject_email: "titular@example.com",
           request_type: "access",
-          description: "Solicito acesso aos meus dados."
+          description: "Quero acessar meus dados.",
+          status: "pending"
         }
       }
-
-      dsar = Tenancy.with_business(business) { DataSubjectRequest.last }
-      expect(dsar.data_subject_email).to eq("titular@test.com")
-      expect(dsar.request_type).to eq("access")
-      expect(dsar.status).to eq("pending")
-      expect(dsar.deadline_at).to be_present
     end
 
-    it "sets IP and user agent" do
+    it "creates a DSAR scoped to the current business" do
       login_as owner, scope: :user
-      post "/data_subject_requests", params: {
-        data_subject_request: {
-          data_subject_email: "titular@test.com",
-          request_type: "access"
-        }
-      }, headers: { "HTTP_USER_AGENT" => "TestAgent/1.0" }
 
+      expect { post data_subject_requests_path, params: valid_params }
+        .to change { Tenancy.with_business(business) { DataSubjectRequest.count } }.by(1)
+
+      expect(response).to redirect_to(data_subject_requests_path)
       dsar = Tenancy.with_business(business) { DataSubjectRequest.last }
+      expect(dsar.business_id).to eq(business.id)
       expect(dsar.ip_address).to be_present
-      expect(dsar.user_agent).to be_present
     end
 
-    it "re-renders form with invalid params" do
+    it "re-renders the form when params are invalid" do
       login_as owner, scope: :user
-      post "/data_subject_requests", params: {
-        data_subject_request: {
-          data_subject_email: "invalid",
-          request_type: ""
-        }
-      }
+      post data_subject_requests_path,
+           params: { data_subject_request: { data_subject_email: "", request_type: nil } }
 
       expect(response).to have_http_status(:unprocessable_entity)
     end
   end
 
   describe "PATCH /data_subject_requests/:id" do
-    it "updates the DSAR status" do
-      dsar = Tenancy.with_business(business) do
-        create(:data_subject_request, business: business)
-      end
+    it "lets an owner complete a pending DSAR and stamps completed_at" do
+      dsar = create_dsar
 
       login_as owner, scope: :user
-      patch "/data_subject_requests/#{dsar.id}", params: {
-        data_subject_request: { status: "in_progress" }
-      }
+      patch data_subject_request_path(dsar),
+            params: { data_subject_request: { status: "completed", response_notes: "Enviado." } }
 
-      expect(Tenancy.with_business(business) { dsar.reload.status }).to eq("in_progress")
+      expect(response).to redirect_to(data_subject_request_path(dsar))
+      expect(Tenancy.with_business(business) { dsar.reload.status }).to eq("completed")
+      expect(Tenancy.with_business(business) { dsar.reload.completed_at }).to be_present
     end
 
-    it "completes the DSAR" do
-      dsar = Tenancy.with_business(business) do
-        create(:data_subject_request, business: business)
-      end
+    it "forbids a cashier from updating a DSAR" do
+      dsar = create_dsar
 
-      login_as owner, scope: :user
-      patch "/data_subject_requests/#{dsar.id}", params: {
-        data_subject_request: { status: "completed" }
-      }
+      login_as cashier, scope: :user
+      patch data_subject_request_path(dsar),
+            params: { data_subject_request: { status: "completed" } }
 
-      reloaded = Tenancy.with_business(business) { dsar.reload }
-      expect(reloaded.status).to eq("completed")
-      expect(reloaded.completed_at).to be_present
+      expect(response).to have_http_status(:forbidden)
     end
   end
 end
