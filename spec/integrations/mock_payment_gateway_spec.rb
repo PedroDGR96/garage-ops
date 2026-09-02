@@ -32,6 +32,15 @@ RSpec.describe MockPaymentGateway, type: :model do
       expect(result[:success]).to be false
       expect(result[:message]).to include("Invalid authorization token")
     end
+
+    it "returns full success response on valid capture" do
+      result = described_class.capture(settings: {}, order_id: order_id, auth_token: "mock_auth_order-123")
+
+      expect(result[:success]).to be true
+      expect(result[:message]).to eq("Payment captured for order order-123")
+      expect(result[:metadata][:order_id]).to eq("order-123")
+      expect(result[:metadata][:captured]).to be true
+    end
   end
 
   describe ".refund" do
