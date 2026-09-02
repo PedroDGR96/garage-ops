@@ -20,5 +20,23 @@ RSpec.describe BusinessDay do
       expect(window).to be_a(Range)
       expect(window.first.to_date).to eq(Date.current)
     end
+
+    it "spans exactly one day" do
+      business = create(:business, timezone: "America/Sao_Paulo")
+
+      window = described_class.window(business, Date.new(2026, 8, 4))
+
+      expect(window.end - window.begin).to eq(1.day)
+    end
+
+    it "works with UTC timezone" do
+      business = create(:business, timezone: "UTC")
+      tz = ActiveSupport::TimeZone["UTC"]
+
+      window = described_class.window(business, Date.new(2026, 8, 4))
+
+      expect(window.first).to eq(tz.local(2026, 8, 4))
+      expect(window.last).to eq(tz.local(2026, 8, 5))
+    end
   end
 end
