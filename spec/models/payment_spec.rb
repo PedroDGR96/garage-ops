@@ -70,6 +70,20 @@ RSpec.describe Payment do
     end
   end
 
+  describe "uniqueness" do
+    it "enforces unique (job_id, amount) combination" do
+      order = within_tenant { create(:order, :open, business: business, total: 30.0, subtotal: 30.0) }
+
+      payment1 = within_tenant { create(:payment, order: order, amount: 5.0) }
+
+      expect do
+        begin
+          within_tenant { create(:payment, order: order, amount: 5.0) }
+        end.to raise_error(ActiveRecord::DuplicateRecordError)
+      end
+    end
+  end
+
   describe "scopes" do
     it "filters successful and refunded payments" do
       order = within_tenant { create(:order, :open, business: business, total: 30.0, subtotal: 30.0) }
