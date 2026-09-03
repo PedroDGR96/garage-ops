@@ -28,6 +28,8 @@
 #       enabled: "ON"
 
 en:
+  app:
+    name: "Garage Ops"
   hello: "Hello world"
 
   activerecord:
