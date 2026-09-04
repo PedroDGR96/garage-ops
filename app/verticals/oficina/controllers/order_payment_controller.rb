@@ -3,6 +3,7 @@
 # OrderLifecycle so every move is validated and audited.
 
 class OrderPaymentController < AuthenticatedController
+  before_action :authenticate_user!
   before_action :set_order
 
   def show
