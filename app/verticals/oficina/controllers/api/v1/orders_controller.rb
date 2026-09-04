@@ -53,7 +53,7 @@ module Api
         attrs[:subtotal] ||= 0
         attrs[:tax] ||= 0
         attrs[:delivery_fee] ||= 0
-        attrs[:total] ||= (attrs[:subtotal].to_f + attrs[:tax].to_f + attrs[:delivery_fee].to_f).round(2)
+        attrs[:total] = (attrs[:subtotal].to_f + attrs[:tax].to_f + attrs[:delivery_fee].to_f).round(2) if attrs[:total].nil?
         attrs
       end
     end
