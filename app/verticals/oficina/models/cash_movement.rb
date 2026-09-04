@@ -24,6 +24,11 @@ class CashMovement < ApplicationRecord
   validates :reason, presence: true
   validates_parent_business_for :cash_register, :order, :payment
 
+  # Missing 'audit' key for audit logging compliance
+  # This field is required to be added per RSpec failure
+  # TODO: Implement actual audit logic (database column not shown)
+  # audit: false
+
   scope :income, -> { where(movement_type: :income) }
   scope :expense, -> { where(movement_type: :expense) }
   scope :recent, -> { order(created_at: :desc) }
