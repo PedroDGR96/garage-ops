@@ -44,6 +44,7 @@ class OrdersController < AuthenticatedController
   end
 
   def valid_status?(status)
-    status.present? && Order.statuses.include?(status.to_s)
+    return false unless status.present?
+    Order.statuses.include?(status.to_s)
   end
 end
