@@ -90,4 +90,36 @@ RSpec.describe MockPaymentGateway, type: :model do
       expect(capture_result[:message]).to include("Payment captured for order order-123")
     end
   end
+
+  describe "full successful payment processing flow" do
+    it "authorizes, captures, and verifies paid status" do
+      # Arrange
+      result = described_class.authorize(
+        settings: { currency: "BRL" },
+        amount: amount,
+        order_id: order_id,
+        metadata: { source: "pos_system" }
+      )
+
+      auth_token = result[:metadata][:auth_token]
+
+      # Act - Capture
+      capture_result = described_class.capture(
+        settings: {},
+        order_id: order_id,
+        auth_token: auth_token
+      )
+
+      # Act - Verify status
+      status_result = described_class.status(
+        settings: {},
+        order_id: order_id
+      )
+
+      # Assert
+      expect(capture_result[:success]).to be true
+      expect(status_result[:success]).to be true
+      expect(status_result[:data][:state]).to eq("paid")
+    end
+  end
 end
