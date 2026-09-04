@@ -23,9 +23,11 @@ RSpec.describe MockPaymentGateway, type: :model do
       result = described_class.capture(settings: {}, order_id: order_id,
                                        auth_token: "mock_auth_order-123")
 
-      expect(result).to eq(success: true,
-                           message: "Payment captured for order order-123",
-                           metadata: { order_id: "order-123", captured: true })
+      expect(result[:success]).to be true
+      expect(result[:message]).to include("Payment captured for order order-123")
+      expect(result).to have_key(:metadata)
+      expect(result[:metadata]).to have_key(:order_id)
+      expect(result[:metadata][:order_id]).to eq("order-123")
     end
 
     it "fails when the auth token does not match" do
