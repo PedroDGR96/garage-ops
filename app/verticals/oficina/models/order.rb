@@ -40,6 +40,7 @@ class Order < ApplicationRecord
   scope :active, -> { where(status: %i[paid in_kitchen ready]) }
   scope :workshop_queue, -> do
     where(status: %i[paid in_kitchen])
+      .where.not(kitchen_status: :done)
       .includes(order_items: :order_item_addons)
       .order(Arel.sql("CASE kitchen_status WHEN 'in_progress' THEN 0 ELSE 1 END"), created_at: :asc)
   end
