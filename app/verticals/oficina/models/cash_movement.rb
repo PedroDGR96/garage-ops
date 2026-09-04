@@ -20,7 +20,7 @@ class CashMovement < ApplicationRecord
   belongs_to :payment, optional: true
   belongs_to :created_by, class_name: "User", optional: true
 
-  validates :amount, numericality: { greater_than: 0 }
+  validates :amount, numericality: { integer: true, greater_than: 0 }
   validates :reason, presence: true
   validates_parent_business_for :cash_register, :order, :payment
 
