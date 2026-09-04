@@ -26,6 +26,30 @@ RSpec.describe MockMarketplaceProvider, type: :model do
       expect { described_class.create_order(settings: {}, args: { platform: "ifood" }) }
         .to raise_error(KeyError)
     end
+
+    it "includes user_id and items_count in the result data when provided" do
+      result = described_class.create_order(
+        settings: {}, args: { merchant_id: 42, platform: "ifood", user_id: "u1", items_count: 3 }
+      )
+
+      expect(result[:success]).to be true
+      expect(result[:data][:user_id]).to eq("u1")
+      expect(result[:data][:items_count]).to eq(3)
+    end
+
+    it "includes total_amount in the result data when provided" do
+      result = described_class.create_order(
+        settings: {}, args: { merchant_id: 42, platform: "ifood", total_amount: 150.0 }
+      )
+
+      expect(result[:success]).to be true
+      expect(result[:data][:total_amount]).to eq(150.0)
+    end
+
+    it "rejects a missing platform" do
+      expect { described_class.create_order(settings: {}, args: { merchant_id: 42 }) }
+        .to raise_error(KeyError)
+    end
   end
 
   describe ".update_order" do
@@ -36,6 +60,20 @@ RSpec.describe MockMarketplaceProvider, type: :model do
 
       expect(result[:success]).to be true
       expect(result[:data][:status]).to eq("confirmed")
+    end
+
+    it "rejects a missing order number" do
+      expect { described_class.update_order(settings: {}, args: { status: "confirmed" }) }
+        .to raise_error(KeyError)
+    end
+
+    it "supports multiple valid statuses" do
+      result = described_class.update_order(
+        settings: {}, args: { order_num: 1234, status: "completed" }
+      )
+
+      expect(result[:success]).to be true
+      expect(result[:data][:status]).to eq("completed")
     end
   end
 
@@ -51,6 +89,20 @@ RSpec.describe MockMarketplaceProvider, type: :model do
 
     it "rejects a missing order number" do
       expect { described_class.cancel_order(settings: {}, args: { merchant_id: 42 }) }
+        .to raise_error(KeyError)
+    end
+
+    it "works with different merchant ids" do
+      result = described_class.cancel_order(
+        settings: {}, args: { order_num: 5678, merchant_id: 99 }
+      )
+
+      expect(result[:success]).to be true
+      expect(result[:data][:status]).to eq("cancelled")
+    end
+
+    it "rejects a missing status" do
+      expect { described_class.cancel_order(settings: {}, args: { order_num: 1234 }) }
         .to raise_error(KeyError)
     end
   end
