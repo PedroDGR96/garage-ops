@@ -39,20 +39,24 @@ RSpec.describe MockPaymentGateway, type: :model do
   end
 
   describe ".refund" do
-    it "returns a success refund result with proper metadata" do
-      result = described_class.refund(settings: {}, amount: amount, order_id: order_id)
+    context "when refunding successfully" do
+      it "returns a success refund result with proper metadata" do
+        result = described_class.refund(settings: {}, amount: amount, order_id: order_id)
 
-      expect(result[:success]).to be true
-      expect(result[:metadata][:amount]).to eq(99.9)
-      expect(result[:metadata]).to have_key(:order_id)
-      expect(result[:metadata][:order_id]).to eq("order-123")
+        expect(result[:success]).to be true
+        expect(result[:metadata][:amount]).to eq(99.9)
+        expect(result[:metadata]).to have_key(:order_id)
+        expect(result[:metadata][:order_id]).to eq("order-123")
+      end
     end
 
-    it "returns a success refund result" do
-      result = described_class.refund(settings: {}, amount: amount, order_id: order_id)
+    context "when refunding without order_id" do
+      it "returns a success refund result" do
+        result = described_class.refund(settings: {}, amount: amount, order_id: order_id)
 
-      expect(result[:success]).to be true
-      expect(result[:metadata][:amount]).to eq(99.9)
+        expect(result[:success]).to be true
+        expect(result[:metadata][:amount]).to eq(99.9)
+      end
     end
   end
 
