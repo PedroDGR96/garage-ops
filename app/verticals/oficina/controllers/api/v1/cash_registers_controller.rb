@@ -44,7 +44,7 @@ module Api
       end
 
       def cash_register_params
-        params.require(:cash_register).permit(:opening_amount)
+        params.require(:cash_register).permit(:opening_amount, presence: true)
       end
     end
   end
