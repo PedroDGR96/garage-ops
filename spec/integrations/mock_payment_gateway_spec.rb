@@ -72,9 +72,12 @@ RSpec.describe MockPaymentGateway, type: :model do
   describe "successful payment processing flow" do
     it "successfully authorizes and captures payment" do
       # Arrange
-      result = described_class.authorize(settings: { currency: "BRL" },
-                                          amount: amount, order_id: order_id,
-                                          metadata: { source: "pos_system" })
+      result = described_class.authorize(
+        settings: { currency: "BRL" },
+        amount: amount,
+        order_id: order_id,
+        metadata: { source: "pos_system" }
+      )
 
       auth_token = result[:metadata][:auth_token]
 
