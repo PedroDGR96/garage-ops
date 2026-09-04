@@ -23,6 +23,17 @@ RSpec.describe ChecklistItem do
       expect(item.errors[:category]).to be_present
     end
 
+    it "requires name" do
+      item = within_tenant do
+        order = create(:order, business: business)
+        checklist = create(:checklist, order: order, business: business, kind: "intake")
+        build(:checklist_item, checklist: checklist, business: business, name: nil)
+      end
+
+      expect(item).not_to be_valid
+      expect(item.errors[:name]).to be_present
+    end
+
     it "validates name uniqueness per checklist" do
       within_tenant do
         order = create(:order, business: business)
