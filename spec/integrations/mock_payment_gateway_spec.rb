@@ -1,5 +1,7 @@
 require "rails_helper"
 
+# frozen_string_literal: true
+
 RSpec.describe MockPaymentGateway, type: :model do
   let(:order_id) { "order-123" }
   let(:amount) { 99.90 }
