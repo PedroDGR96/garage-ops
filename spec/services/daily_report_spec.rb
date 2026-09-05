@@ -153,5 +153,30 @@ RSpec.describe DailyReport do
       expect(report[:by_product].first.product_name).to eq("Expensive")
       expect(report[:by_product].last.product_name).to eq("Cheap")
     end
+
+    it "returns empty shifts when no cash register is open" do
+      report = with_business { described_class.call(business, date) }
+      expect(report[:shifts]).to eq([])
+    end
+
+    it "aggregates multiple orders by payment method correctly" do
+      with_business do
+        o1 = create(:order, :paid, business: business, total: 50.0, subtotal: 50.0, tax: 0, delivery_fee: 0,
+                                    created_at: zone.local(2026, 8, 4, 10, 0))
+        create(:payment, order: o1, amount: 50.0, method: "cash", status: "succeeded")
+
+        o2 = create(:order, :paid, business: business, total: 30.0, subtotal: 30.0, tax: 0, delivery_fee: 0,
+                                    created_at: zone.local(2026, 8, 4, 11, 0))
+        create(:payment, order: o2, amount: 30.0, method: "pix", status: "succeeded")
+
+        o3 = create(:order, :paid, business: business, total: 20.0, subtotal: 20.0, tax: 0, delivery_fee: 0,
+                                    created_at: zone.local(2026, 8, 4, 12, 0))
+        create(:payment, order: o3, amount: 20.0, method: "cash", status: "succeeded")
+      end
+
+      report = with_business { described_class.call(business, date) }
+
+      expect(report[:by_method]).to eq({ "cash" => 70.0, "pix" => 30.0 })
+    end
   end
 end
