@@ -75,7 +75,9 @@ class OrderPaymentController < AuthenticatedController
     )
 
     begin
-      lifecycle.record_payment!(payment)
+      ActiveRecord::Base.transaction do
+        lifecycle.record_payment!(payment)
+      end
       redirect_to checkout_path(@order), notice: "Payment recorded"
     rescue ActiveRecord::RecordInvalid => e
       redirect_to checkout_path(@order), alert: e.record.errors.full_messages.to_sentence
