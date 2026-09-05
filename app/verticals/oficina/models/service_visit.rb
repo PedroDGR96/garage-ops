@@ -11,4 +11,7 @@ class ServiceVisit < ApplicationRecord
   belongs_to :order
 
   validates_parent_business_for :order
+
+  attribute :started_at, :datetime
+  attribute :done_at, :datetime
 end
