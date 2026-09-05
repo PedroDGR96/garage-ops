@@ -22,7 +22,7 @@ class CatalogQuery
   attr_reader :business, :query, :eager_load
 
   def cache_key
-    version = Business.unscoped.where(id: business.id).pick(:menu_version) || 0
+    version = Business.where(id: business.id).pick(:menu_version) || 0
     [ "catalog", business.id, version, query, eager_load ]
   end
 
