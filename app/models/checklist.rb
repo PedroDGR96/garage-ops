@@ -5,11 +5,12 @@ class Checklist < ApplicationRecord
   belongs_to :order
   has_many :checklist_items, dependent: :destroy
 
-  validates :kind, presence: true, inclusion: { in: %w[intake pre_delivery] }
+  validates :kind, presence: true, inclusion: { in: %w[intake pre_delivery kitchen] }
   validates :kind, uniqueness: { scope: :order_id }
 
   scope :intake, -> { where(kind: "intake") }
   scope :pre_delivery, -> { where(kind: "pre_delivery") }
+  scope :kitchen, -> { where(kind: "kitchen") }
 
   def all_items_checked?
     checklist_items.where(checked: false).none?
