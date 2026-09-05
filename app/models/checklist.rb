@@ -19,7 +19,7 @@ class Checklist < ApplicationRecord
   def ensure_items!
     return if checklist_items.any?
 
-    order = Order.find(order_id)
+    order = self.order
     category_groups = case kind
     when "intake" then order.send(:intake_checklist_items)
     when "pre_delivery" then order.send(:pre_delivery_checklist_items)
