@@ -136,4 +136,20 @@ RSpec.describe ConsentRecord, type: :model do
       within_tenant { expect(ConsentRecord.pluck(:id)).to eq([ record.id ]) }
     end
   end
+
+  describe "attributes" do
+    it "has a created_at timestamp when created" do
+      within_tenant do
+        consent = create(:consent_record, business: business)
+        expect(consent.created_at).to be_present
+      end
+    end
+
+    it "has an updated_at timestamp when created" do
+      within_tenant do
+        consent = create(:consent_record, business: business)
+        expect(consent.updated_at).to be_present
+      end
+    end
+  end
 end
