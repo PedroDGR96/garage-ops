@@ -24,12 +24,11 @@ RSpec.describe DailyReport do
     end
 
     it "aggregates sales by payment method" do
-      order = with_business do
+      with_business do
         o = create(:order, :paid, business: business, total: 50.0, subtotal: 50.0, tax: 0, delivery_fee: 0,
                                     created_at: zone.local(2026, 8, 4, 12, 0))
         create(:payment, order: o, amount: 30.0, method: "cash", status: "succeeded")
         create(:payment, order: o, amount: 20.0, method: "pix", status: "succeeded")
-        o
       end
 
       report = with_business { described_class.call(business, date) }
