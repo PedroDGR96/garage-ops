@@ -170,7 +170,7 @@ RSpec.describe "Integrations", type: :request do
     end
 
     it "handles maps connection errors gracefully" do
-      allow(OsmMapsProvider).to receive(:geocode).and_raise(RuntimeError, "boom")
+      allow(MockMapsProvider).to receive(:geocode).and_raise(RuntimeError, "boom")
       post "/integrations/test/maps", params: { provider: "maps" }, as: :json
       json = JSON.parse(response.body)
       expect(json["success"]).to be false

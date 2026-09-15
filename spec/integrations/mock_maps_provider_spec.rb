@@ -43,4 +43,21 @@ RSpec.describe MockMapsProvider, type: :model do
         .to raise_error(ArgumentError, /empty/i)
     end
   end
+
+  describe ".test_connection" do
+    it "reports OpenStreetMap connectivity without any network call" do
+      result = described_class.test_connection(settings: {})
+
+      expect(result[:success]).to be true
+      expect(result[:message]).to include("OpenStreetMap")
+    end
+
+    it "surfaces errors gracefully" do
+      allow(described_class).to receive(:geocode).and_raise(RuntimeError, "boom")
+
+      result = described_class.test_connection(settings: {})
+      expect(result[:success]).to be false
+      expect(result[:message]).to include("boom")
+    end
+  end
 end

@@ -57,6 +57,8 @@ class OrderPaymentController < AuthenticatedController
     end
     @step = params[:step]&.to_i || current_step
 
+    method = params.dig(:payment, :method).presence || Payment.methods.keys.first
+
     if amount < 0
       redirect_to checkout_path(@order), alert: "Payment amount cannot be negative"
       return
@@ -67,17 +69,39 @@ class OrderPaymentController < AuthenticatedController
       return
     end
 
+    if amount > @order.balance_due
+      redirect_to checkout_path(@order), alert: "Payment exceeds the remaining balance"
+      return
+    end
+
+    authorization = payment_gateway(Current.business).authorize(
+      settings: payment_settings(Current.business),
+      amount: amount,
+      order_id: @order.id,
+      metadata: { source: "checkout", payment_method: method }
+    )
+    unless authorization[:success]
+      redirect_to checkout_path(@order), alert: authorization[:message]
+      return
+    end
+
     lifecycle = OrderLifecycle.new(@order, current_user)
     payment = @order.payments.build(
-      method: Payment.methods.keys.first,
+      method: method,
       amount: amount,
-      gateway_reference: "step_#{@step}"
+      gateway_reference: authorization.dig(:metadata, :auth_token)
     )
 
     begin
-      ActiveRecord::Base.transaction do
-        lifecycle.record_payment!(payment)
+      if authorization.dig(:metadata, :status).to_s == "pending"
+        # Real gateway (e.g. Pix) confirms asynchronously; the status poller
+        # flips the payment to succeeded once the provider reports approval.
+        lifecycle.pending_payment!(payment)
+        redirect_to checkout_path(@order), notice: "Payment pending confirmation"
+        return
       end
+
+      lifecycle.record_payment!(payment)
       redirect_to checkout_path(@order), notice: "Payment recorded"
     rescue ActiveRecord::RecordInvalid => e
       redirect_to checkout_path(@order), alert: e.record.errors.full_messages.to_sentence
@@ -90,6 +114,16 @@ class OrderPaymentController < AuthenticatedController
 
   def set_order
     @order = Current.business.orders.find(params[:order_id])
+  end
+
+  # Resolves the concrete adapter for the business (the mock by default, the
+  # real gateway under live mode extended with adapter_mode / resolver).
+  def payment_gateway(business)
+    AdapterResolver.resolve(business, :payment_gateway)
+  end
+
+  def payment_settings(business)
+    AdapterResolver.settings_for(business, :payment_gateway).merge(currency: business.currency)
   end
 
   # Returns the recommended amount to advance from current payment_status to next.

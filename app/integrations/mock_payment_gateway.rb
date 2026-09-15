@@ -50,6 +50,17 @@ class MockPaymentGateway < PaymentGateway
     }
   end
 
+  def self.test_connection(settings:)
+    public_key = settings[:public_key].to_s
+    return failure("Public key not configured") if public_key.empty?
+
+    {
+      success: true,
+      message: "Mercado Pago configurado — modo simulado (nenhuma chamada real)",
+      metadata: {}
+    }
+  end
+
   def self.failure(message)
     { success: false, message: message, metadata: {} }
   end

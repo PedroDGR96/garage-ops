@@ -22,6 +22,29 @@
     <!-- Provider panels -->
     <div class="space-y-6">
       <%= form_tag integrations_path, method: :patch, id: "integrations-form" do %>
+        <section class="card mt-6 p-5">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 class="text-lg font-semibold"><%= t("integrations.adapter_mode.title") %></h2>
+              <p class="mt-1 text-sm text-slate-500 dark:text-slate-400"><%= t("integrations.adapter_mode.subtitle") %></p>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <label class="btn <%= @business.mock? ? 'btn-primary' : 'btn-secondary' %>">
+                <%= radio_button_tag "business[integration_adapter_mode]", "mock", @business.mock? %>
+                <%= t("integrations.adapter_mode.mock") %>
+              </label>
+              <label class="btn <%= @business.live? ? 'btn-primary' : 'btn-secondary' %>">
+                <%= radio_button_tag "business[integration_adapter_mode]", "live", @business.live? %>
+                <%= t("integrations.adapter_mode.live") %>
+              </label>
+            </div>
+          </div>
+          <p class="mt-2 text-sm <%= @business.live? ? 'text-amber-600 dark:text-amber-400' : 'text-slate-500 dark:text-slate-400' %>">
+            <%= @business.live? ? t("integrations.adapter_mode.live_hint") : t("integrations.adapter_mode.mock_hint") %>
+          </p>
+        </section>
+
         <% @providers.each do |provider_key| %>
           <% setting = @settings[provider_key] %>
           <section id="<%= provider_key %>" class="card p-5">

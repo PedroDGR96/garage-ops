@@ -4,6 +4,17 @@
 class MockMessagingProvider < MessagingProvider
   SMS_SEGMENT_COST = 0.05
 
+  def self.test_connection(settings:)
+    sid = settings[:twilio_account_sid].to_s
+    token = settings[:twilio_auth_token].to_s
+
+    if sid.present? && token.present?
+      { success: true, message: "Twilio configurado — modo simulado (nenhuma chamada real)" }
+    else
+      { success: false, message: "Credenciais do Twilio não configuradas" }
+    end
+  end
+
   def self.send_whatsapp(settings:, phone:, message:)
     validate!(message)
     { success: true, message: "WhatsApp message queued for #{phone}" }

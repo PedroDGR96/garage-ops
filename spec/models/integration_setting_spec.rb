@@ -42,7 +42,7 @@ RSpec.describe IntegrationSetting, type: :model do
   end
 
   describe "credentials storage" do
-    it "stores the value as plain JSONB" do
+    it "stores the value encrypted at rest" do
       Tenancy.with_business(business) do
         setting = create(:integration_setting, business: business,
                                   credentials: { api_key: "plaintext-secret" })
@@ -50,7 +50,7 @@ RSpec.describe IntegrationSetting, type: :model do
         raw = IntegrationSetting.connection.select_value(
           "SELECT credentials FROM integration_settings WHERE id = #{IntegrationSetting.connection.quote(setting.id)}"
         )
-        expect(raw).to include("plaintext-secret")
+        expect(raw).not_to include("plaintext-secret")
         expect(setting.credentials).to eq("api_key" => "plaintext-secret")
       end
     end

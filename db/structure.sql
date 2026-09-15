@@ -188,6 +188,7 @@ CREATE TABLE public.businesses (
     updated_at timestamp(6) without time zone NOT NULL,
     menu_version integer DEFAULT 0 NOT NULL,
     delivery_fee numeric(12,2),
+    integration_adapter_mode character varying DEFAULT 'mock'::character varying NOT NULL,
     CONSTRAINT businesses_delivery_fee_non_negative CHECK (((delivery_fee IS NULL) OR (delivery_fee >= (0)::numeric)))
 );
 
@@ -2451,6 +2452,7 @@ CREATE POLICY tenant_isolation ON public.products USING ((business_id = (current
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20260913150000'),
 ('20260827090000'),
 ('20260826040000'),
 ('20260825100000'),

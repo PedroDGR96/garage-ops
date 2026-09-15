@@ -2,6 +2,17 @@
 # derived from merchant id and platform (via a stable CRC32) so the same
 # intake always yields the same order number.
 class MockMarketplaceProvider < MarketplaceProvider
+  def self.test_connection(settings:)
+    merchant_id = settings[:merchant_id].to_s
+    platform = settings[:platform] || "ifood"
+
+    if merchant_id.present?
+      { success: true, message: "#{platform.capitalize} configurado — modo simulado (nenhuma chamada real) (merchant: #{merchant_id})" }
+    else
+      { success: false, message: "ID do estabelecimento não configurado" }
+    end
+  end
+
   def self.create_order(settings:, args:)
     merchant_id = args.fetch(:merchant_id)
     platform = args.fetch(:platform)
