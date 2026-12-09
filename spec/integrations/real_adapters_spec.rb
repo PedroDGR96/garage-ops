@@ -92,6 +92,15 @@ RSpec.describe "IntegrationsKit real adapters" do
       expect(result[:success]).to be(true)
       expect(result[:metadata][:refund_id]).to eq(77)
     end
+
+    it "turns provider HTTP errors and transport failures into failure hashes" do
+      stub_http([ [ :get, "/users/me", [ 401, {} ] ] ])
+      expect(described_class.test_connection(settings:)[:success]).to be(false)
+
+      stub_http([ [ :get, "payments/search", :raise ] ])
+      expect(described_class.status(settings:, order_id: "ord-1")[:success]).to be(false)
+      expect(described_class.refund(settings:, amount: 10.0, order_id: "ord-1")[:success]).to be(false)
+    end
   end
 
   describe IntegrationsKit::FocusNFeProvider do
@@ -192,6 +201,17 @@ RSpec.describe "IntegrationsKit real adapters" do
       result = described_class.cancel_order(settings:, args: { order_num: "ord1", reason: "customer" })
       expect(result[:success]).to be(true)
       expect(result[:data][:status]).to eq("cancelled")
+    end
+
+    it "turns missing arguments and transport failures into failure hashes" do
+      stub_http([ token_route ])
+      expect(described_class.create_order(settings:, args: {})[:success]).to be(false)
+
+      stub_http([ token_route, [ :patch, "/status", :raise ] ])
+      expect(described_class.update_order(settings:, args: { order_num: "ord1" })[:success]).to be(false)
+
+      stub_http([ token_route, [ :post, "/cancel", :raise ] ])
+      expect(described_class.cancel_order(settings:, args: { order_num: "ord1" })[:success]).to be(false)
     end
   end
 
