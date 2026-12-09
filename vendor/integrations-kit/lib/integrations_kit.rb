@@ -1,5 +1,6 @@
 require "integrations_kit/version"
 require "integrations_kit/http"
+require "integrations_kit/result"
 require "integrations_kit/mercado_pago_gateway"
 require "integrations_kit/focus_nfe_provider"
 require "integrations_kit/ifood_marketplace_provider"
