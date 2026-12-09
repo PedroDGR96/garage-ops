@@ -22,6 +22,7 @@ module IntegrationsKit
             when :post   then Net::HTTP::Post.new(uri)
             when :put    then Net::HTTP::Put.new(uri)
             when :delete then Net::HTTP::Delete.new(uri)
+            when :patch  then Net::HTTP::Patch.new(uri)
             else raise AdapterError, "unsupported HTTP method #{method.inspect}"
             end
       headers.each { |k, v| req[k.to_s] = v.to_s }
