@@ -8,50 +8,20 @@ on:
 jobs:
   quality:
     runs-on: ubuntu-latest
-    services:
-      postgres:
-        image: postgres:17
-        env:
-          POSTGRES_USER: app_owner
-          POSTGRES_PASSWORD: app_owner
-          POSTGRES_DB: foodtruck_ops_development
-        ports: ["5432:5432"]
-        options: >-
-          --health-cmd "pg_isready -U app_owner"
-          --health-interval 5s
-          --health-timeout 5s
-          --health-retries 10
-      redis:
-        image: redis:7-alpine
-        ports: ["6379:6379"]
-        options: >-
-          --health-cmd "redis-cli ping"
-          --health-interval 5s
-          --health-timeout 5s
-          --health-retries 10
-    env:
-      RAILS_ENV: test
-      DB_HOST: localhost
-      DB_USERNAME: app
-      DB_PASSWORD: app
-      REDIS_URL: redis://localhost:6379/1
     steps:
       - uses: actions/checkout@v6
-      - uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: .ruby-version
-          bundler-cache: true
-      - name: Create the non-owner application role
-        env:
-          PGPASSWORD: app_owner
-        run: psql -h localhost -U app_owner -d foodtruck_ops_development -c "CREATE ROLE app LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS PASSWORD 'app';"
-      - name: Prepare database as migration owner
-        env:
-          DATABASE_URL: postgresql://app_owner:app_owner@localhost:5432/foodtruck_ops_test
-        run: bin/db-prepare
-      - name: Lint
-        run: bundle exec rubocop
-      - name: Security scan
-        run: bundle exec brakeman --no-pager
-      - name: Test and enforce coverage
-        run: bundle exec rspec
+      # Compose gate mirroring bin/ci verbatim (single-source provisioning:
+      # roles, SSL posture and test-service env identical to the local gate).
+      # bin/ci's bundler-audit step is intentionally omitted here: it fails on
+      # published advisories against the locked rails version (time-dependent
+      # debt, tracked separately); this workflow does not run bundler-audit.
+      - name: Compose gate (db-prepare, rubocop, brakeman, rspec)
+        run: |
+          set -euo pipefail
+          TEST_DB=foodtruck_ops_test_t13
+          docker compose up -d --build db redis
+          docker compose run --rm --no-deps -e DATABASE_URL=postgresql://migrator:migrator@db:5432/${TEST_DB}?sslmode=require test bin/db-prepare
+          docker compose run --rm --no-deps -e DATABASE_URL=postgresql://migrator:migrator@db:5432/${TEST_DB}?sslmode=require -e TEST_DB=${TEST_DB} test sh -c 'psql "$DATABASE_URL" -c "GRANT CONNECT ON DATABASE $TEST_DB TO app;"'
+          docker compose run --rm --no-deps test bundle exec rubocop
+          docker compose run --rm --no-deps test bundle exec brakeman --no-pager
+          docker compose run --rm --no-deps -e DATABASE_URL=postgresql://app:app@db:5432/${TEST_DB}?sslmode=require test bundle exec rspec
