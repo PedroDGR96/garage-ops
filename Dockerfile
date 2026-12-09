@@ -13,8 +13,9 @@ RUN apt-get update -qq && apt-get install --no-install-recommends -y \
 
 COPY Gemfile Gemfile.lock ./
 # Real sandbox adapters shipped as a path gem from a named build context
-# (compose additional_contexts). Runtime-bound via the /integrations-kit volume.
-COPY --from=integrations-kit / /integrations-kit
+# (compose additional_contexts, now ./vendor/integrations-kit). Stage at the
+# Gemfile-relative vendored path so bundle install resolves it in-image.
+COPY --from=integrations-kit / /rails/vendor/integrations-kit
 RUN bundle install
 
 FROM base AS development
