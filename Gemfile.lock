@@ -1,8 +1,8 @@
 PATH
-  remote: /integrations-kit
+  remote: vendor/integrations-kit
   specs:
     integrations-kit (0.1.0)
-      net-smtp
+      net-smtp (~> 0.5)
 
 GEM
   remote: https://rubygems.org/
