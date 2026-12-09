@@ -5,10 +5,10 @@ x-rails: &rails
     context: .
     target: development
     additional_contexts:
-      integrations-kit: /home/pedrp/integrations-kit
+      integrations-kit: ./vendor/integrations-kit
   volumes:
     - .:/rails
-    - /home/pedrp/integrations-kit:/integrations-kit:ro
+    - ./vendor/integrations-kit:/integrations-kit:ro
   environment:
     DATABASE_URL: postgresql://app:app@db:5432/foodtruck_ops_development?sslmode=require
     REDIS_URL: redis://redis:6379/0
@@ -111,7 +111,7 @@ services:
       context: .
       target: production
       additional_contexts:
-        integrations-kit: /home/pedrp/integrations-kit
+        integrations-kit: ./vendor/integrations-kit
     profiles: ["prod"]
     environment:
       DATABASE_URL: ${DATABASE_URL}
